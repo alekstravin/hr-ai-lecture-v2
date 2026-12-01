@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" fill="none">
+ <defs>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#003366" stroke-opacity=".1"/></pattern>
+  <linearGradient id="frame" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#a0e1ff"/><stop offset="1" stop-color="#d9f3ff"/></linearGradient>
+  <marker id="arrow" orient="auto" markerWidth="7" markerHeight="7" refX="5" refY="3" viewBox="0 0 7 6"><path d="M0 0l6 3-6 3z" fill="#ff9900"/></marker>
+  <g id="joint"><circle r="24" fill="#fff" stroke="#003366" stroke-width="5"/><circle r="11" fill="#0079c2"/><circle r="4" fill="#fff"/></g>
+  <g id="unit"><path d="M0 40h74v41H0zM10 0h54l11 12v23H0V12z" fill="white" stroke="#003366" stroke-width="4"/><path d="M15 17h45M37 0v-13" stroke="#0079c2" stroke-width="4"/><path d="M17 56h18m8 0h14" stroke="#ff9900" stroke-width="6"/><path d="M9 85h57" stroke="#003366" stroke-width="6"/></g>
+ </defs>
+ <rect x="1" y="1" width="998" height="498" fill="#eefaff" stroke="#b8d7e8" stroke-width="2"/>
+ <rect x="25" y="25" width="950" height="450" fill="url(#grid)"/>
+ <path d="M78 80h844m0 338H78" stroke="#89afc8" stroke-dasharray="5 8"/>
+ <path d="M110 385h779l40 23-38 27H108l-38-27z" fill="white" stroke="#003366" stroke-width="4"/><path d="M111 408h779" stroke="#0079c2" stroke-width="5"/>
+ <g stroke="#003366" stroke-width="3" fill="white"><circle cx="142" cy="410" r="13"/><circle cx="194" cy="410" r="13"/><circle cx="246" cy="410" r="13"/><circle cx="298" cy="410" r="13"/><circle cx="350" cy="410" r="13"/><circle cx="402" cy="410" r="13"/><circle cx="454" cy="410" r="13"/><circle cx="506" cy="410" r="13"/><circle cx="558" cy="410" r="13"/><circle cx="610" cy="410" r="13"/><circle cx="662" cy="410" r="13"/><circle cx="714" cy="410" r="13"/><circle cx="766" cy="410" r="13"/><circle cx="818" cy="410" r="13"/><circle cx="870" cy="410" r="13"/></g>
+ <path d="M127 382v-44h120v44M732 382v-44h120v44" fill="#fff" stroke="#003366" stroke-width="5"/>
+ <path d="M183 337L225 148l133-60 72 102m347 147-40-194-129-57-52 127" stroke="#003366" stroke-width="55" stroke-linejoin="round"/>
+ <path d="M183 337L225 148l133-60 72 102m347 147-40-194-129-57-52 127" stroke="url(#frame)" stroke-width="45" stroke-linejoin="round"/>
+ <path d="M185 317l38-165 132-60m419 224-35-169-127-57" stroke="#0079c2" stroke-width="5"/>
+ <use href="#joint" x="183" y="337"/><use href="#joint" x="225" y="148"/><use href="#joint" x="358" y="88"/><use href="#joint" x="430" y="190"/>
+ <use href="#joint" x="777" y="337"/><use href="#joint" x="737" y="143"/><use href="#joint" x="608" y="86"/><use href="#joint" x="556" y="213"/>
+ <path d="M430 214v27m-26 20v-20h52v20m100-24v25m-25 17v-17h50v17" stroke="#003366" stroke-width="5"/>
+ <path d="M415 275l9 15h13l9-15m97 13 9 15h13l9-15" stroke="#ff9900" stroke-width="4"/>
+ <use href="#unit" x="278" y="290"/><use href="#unit" x="454" y="287"/><use href="#unit" x="635" y="292"/>
+ <path d="M373 339h57m110 0h68M847 319h66M148 116H91v117h68" stroke="#ff9900" stroke-width="4" marker-end="url(#arrow)"/>
+ <path d="M351 65c89-60 216-60 295 2" stroke="#ff9900" stroke-width="3" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+ <path d="M89 456h92m638 0h92" stroke="#0079c2" stroke-width="4"/>
+</svg>
