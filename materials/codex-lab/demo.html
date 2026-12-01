@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Четыре минуты в Codex · Учебный ответ новичку</title>
+<style>
+@font-face{font-family:"Arial Narrow";src:local("Arial Narrow"),local("ArialNarrow");font-weight:400}
+@font-face{font-family:"Arial Narrow";src:local("Arial Narrow Bold"),local("ArialNarrow-Bold");font-weight:700}
+:root{color:#003366;background:#fff;font-family:"Arial Narrow";--navy:#003366;--blue:#0079c2;--orange:#ff9900;--green:#99cc00;--line:#c8e3f2}
+*{box-sizing:border-box;font-family:inherit}
+body{margin:0}
+main{width:min(1120px,100%);margin:auto;padding:26px 28px 55px}
+header{border-top:5px solid var(--blue);padding-top:24px;margin-bottom:28px}
+.meta{margin:0;font-size:17px;font-weight:700;color:var(--blue)}
+h1{font-size:clamp(34px,6vw,67px);line-height:1;margin:8px 0 16px}
+h2{font-size:32px;line-height:1;margin:10px 0 16px}
+p,li,button{font-size:21px;line-height:1.45}
+nav{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 25px}
+nav button{cursor:pointer;min-height:45px;padding:7px 13px;border:1px solid var(--blue);background:#fff;color:var(--navy);font-weight:700;text-align:left}
+nav button[aria-current="step"]{color:#fff;background:var(--navy);border-color:var(--navy)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+section{padding:10px 0}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+article,blockquote{padding:17px 20px;margin:0;border:1px solid var(--line);border-left:5px solid var(--blue)}
+article.current,blockquote.current{border-left-color:var(--green)}
+article.archive{border-left-color:var(--orange)}
+article h3{margin:0 0 9px;font-size:23px}
+article p,blockquote p{margin:0 0 11px}
+article p:last-child,blockquote p:last-child{margin-bottom:0}
+a{color:var(--navy);text-underline-offset:.2em}
+.foot{border-top:1px solid var(--line);margin-top:24px;padding-top:16px;font-size:18px}
+@media(max-width:640px){.columns{grid-template-columns:1fr}main{padding:15px 20px 30px}}
+@media print{main{width:auto;padding:0}section[hidden]{display:block}nav{display:none}header{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="meta">МИНИ-ПРАКТИКУМ · 4 МИНУТЫ</p>
+<h1>Учебный ответ новичку</h1>
+<p>Офлайн-показ с заранее подготовленными материалами. Обе памятки вымышлены.</p>
+</header>
+<nav aria-label="Шаги демонстрации">
+<button type="button" aria-controls="step1" aria-current="step">1. Источники</button>
+<button type="button" aria-controls="step2">2. Задача</button>
+<button type="button" aria-controls="step3">3. Черновик</button>
+<button type="button" aria-controls="step4">4. Контроль</button>
+</nav>
+<section id="step1" aria-labelledby="heading1">
+<h2 id="heading1">Какая памятка действует?</h2>
+<div class="columns">
+<article class="archive"><h3>1 сентября 2026 года · архив</h3><p>Пункт 2. Удалённый новичок получает доступ после заявки своего руководителя.</p><a href="Памятка_2026-09.md">Открыть памятку</a></article>
+<article class="current"><h3>2 ноября 2026 года · действует</h3><p>Пункт 3. Ссылка приходит до 10:00 первого рабочего дня. При отсутствии письма HR направляет обращение в учебную Service Desk.</p><a href="Памятка_2026-11.md">Открыть памятку</a></article>
+</div>
+<p>В ноябрьской версии прямо сказано, что она заменяет сентябрьскую.</p>
+</section>
+<section id="step2" aria-labelledby="heading2" hidden>
+<h2 id="heading2">Что поручаем Codex?</h2>
+<blockquote><p>Сверь даты и статус двух учебных памяток. Подготовь черновик ответа удалённому новичку: как получить доступ в первый день и куда обратиться, если письма нет?</p><p>Укажи название действующего файла, дату и пункт. Используй только две учебные памятки в локальной папке.</p></blockquote>
+<p><a href="prompt.txt">Открыть полный запрос</a></p>
+</section>
+<section id="step3" aria-labelledby="heading3" hidden>
+<h2 id="heading3">Из чего состоит проверяемый ответ?</h2>
+<blockquote class="current"><p>Ссылка для активации поступит на ваш учебный адрес до 10:00 первого рабочего дня.</p><p>Откройте ссылку и активируйте доступ.</p><p>Если письмо не пришло, обратитесь в HR. HR направит обращение в учебную Service Desk.</p></blockquote>
+<p><strong>Источник:</strong> Памятка_2026-11.md, 2 ноября 2026 года, пункт 3.</p>
+</section>
+<section id="step4" aria-labelledby="heading4" hidden>
+<h2 id="heading4">Входит ли компенсация за интернет?</h2>
+<blockquote><p>В действующей памятке нет сведений о компенсации за интернет. HR уточнит этот вопрос.</p></blockquote>
+<p>Чек-лист ведущего: действующая версия, ссылка на пункт, понятный следующий шаг, пробел в регламенте обозначен.</p>
+<p><a href="answer.md">Открыть эталонный черновик</a></p>
+</section>
+<p class="foot">Компания запрещает использовать внешние инструменты ИИ для решения рабочих задач. Для демонстрации подготовлены вымышленные файлы.</p>
+</main>
+<script>
+const buttons = Array.from(document.querySelectorAll('nav button'));
+const sections = Array.from(document.querySelectorAll('main section'));
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    const currentId = button.getAttribute('aria-controls');
+    buttons.forEach(item => item.removeAttribute('aria-current'));
+    button.setAttribute('aria-current', 'step');
+    sections.forEach(section => {
+      section.hidden = section.id !== currentId;
+    });
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 621" role="img" aria-label="Паутинковая диаграмма Anthropic, рисунок 2. Сравнение теоретического и наблюдаемого покрытия задач по 22 группам профессий">
+<circle cx="510" cy="304" r="46.0" fill="none" stroke="#003366" stroke-opacity=".24" stroke-width="1.35"/>
+<circle cx="510" cy="304" r="92.0" fill="none" stroke="#003366" stroke-opacity=".24" stroke-width="1.35"/>
+<circle cx="510" cy="304" r="138.0" fill="none" stroke="#003366" stroke-opacity=".24" stroke-width="1.35"/>
+<circle cx="510" cy="304" r="184.0" fill="none" stroke="#003366" stroke-opacity=".24" stroke-width="1.35"/>
+<circle cx="510" cy="304" r="230.0" fill="none" stroke="#003366" stroke-opacity=".24" stroke-width="1.35"/>
+<path d="M510,304L510.00,74.00" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="510.00" y="61.60" text-anchor="middle" fill="#003366" font-family="Arial Narrow" font-size="20">Управление</text>
+<path d="M510,304L574.80,83.32" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="579.98" y="71.66" text-anchor="start" fill="#003366" font-family="Arial Narrow" font-size="20">Бизнес и финансы</text>
+<path d="M510,304L634.35,110.51" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="644.30" y="101.03" text-anchor="start" fill="#003366" font-family="Arial Narrow" font-size="20">IT и математика</text>
+<path d="M510,304L683.82,153.38" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="697.73" y="147.33" text-anchor="start" fill="#003366" font-family="Arial Narrow" font-size="20">Инженерия</text>
+<path d="M510,304L719.22,208.45" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="735.95" y="206.81" text-anchor="start" fill="#003366" font-family="Arial Narrow" font-size="20">Науки</text>
+<path d="M510,304L737.66,271.27" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="755.87" y="274.65" text-anchor="start" fill="#003366" font-family="Arial Narrow" font-size="20">Соцслужбы</text>
+<path d="M510,304L737.66,336.73" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="755.87" y="345.35" text-anchor="start" fill="#003366" font-family="Arial Narrow" font-size="20">Право</text>
+<path d="M510,304L719.22,399.55" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="735.95" y="413.19" text-anchor="start" fill="#003366" font-family="Arial Narrow" font-size="20">Образование</text>
+<path d="M510,304L683.82,454.62" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="697.73" y="472.67" text-anchor="start" fill="#003366" font-family="Arial Narrow" font-size="20">Искусство и медиа</text>
+<path d="M510,304L634.35,497.49" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="644.30" y="518.97" text-anchor="start" fill="#003366" font-family="Arial Narrow" font-size="20">Врачи и медсёстры</text>
+<path d="M510,304L574.80,524.68" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="579.98" y="548.34" text-anchor="start" fill="#003366" font-family="Arial Narrow" font-size="20">Медпомощь</text>
+<path d="M510,304L510.00,534.00" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="510.00" y="558.40" text-anchor="middle" fill="#003366" font-family="Arial Narrow" font-size="20">Службы защиты</text>
+<path d="M510,304L445.20,524.68" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="440.02" y="548.34" text-anchor="end" fill="#003366" font-family="Arial Narrow" font-size="20">Общепит</text>
+<path d="M510,304L385.65,497.49" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="375.70" y="518.97" text-anchor="end" fill="#003366" font-family="Arial Narrow" font-size="20">Благоустройство</text>
+<path d="M510,304L336.18,454.62" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="322.27" y="472.67" text-anchor="end" fill="#003366" font-family="Arial Narrow" font-size="20">Бытовые услуги</text>
+<path d="M510,304L300.78,399.55" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="284.05" y="413.19" text-anchor="end" fill="#003366" font-family="Arial Narrow" font-size="20">Продажи</text>
+<path d="M510,304L282.34,336.73" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="264.13" y="345.35" text-anchor="end" fill="#003366" font-family="Arial Narrow" font-size="20">Офис и администрирование</text>
+<path d="M510,304L282.34,271.27" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="264.13" y="274.65" text-anchor="end" fill="#003366" font-family="Arial Narrow" font-size="20">Сельское хозяйство</text>
+<path d="M510,304L300.78,208.45" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="284.05" y="206.81" text-anchor="end" fill="#003366" font-family="Arial Narrow" font-size="20">Строительство</text>
+<path d="M510,304L336.18,153.38" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="322.27" y="147.33" text-anchor="end" fill="#003366" font-family="Arial Narrow" font-size="20">Монтаж и ремонт</text>
+<path d="M510,304L385.65,110.51" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="375.70" y="101.03" text-anchor="end" fill="#003366" font-family="Arial Narrow" font-size="20">Производство</text>
+<path d="M510,304L445.20,83.32" fill="none" stroke="#003366" stroke-opacity=".18" stroke-width="1.3"/>
+<text x="440.02" y="71.66" text-anchor="end" fill="#003366" font-family="Arial Narrow" font-size="20">Транспорт</text>
+<polygon points="510.00,94.43 570.96,96.41 626.89,122.12 657.40,176.28 671.22,230.37 624.99,287.47 712.63,333.13 638.77,362.81 655.29,429.90 584.62,420.11 528.42,366.72 510.00,376.49 499.16,340.92 505.14,311.57 478.75,331.08 380.44,363.17 305.11,333.46 474.71,298.93 474.60,287.83 478.42,276.64 486.68,267.71 502.27,277.68" fill="#0079c2" fill-opacity="0.24" stroke="#0079c2" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="510.00" cy="94.43" r="4" fill="#0079c2"/>
+<circle cx="570.96" cy="96.41" r="4" fill="#0079c2"/>
+<circle cx="626.89" cy="122.12" r="4" fill="#0079c2"/>
+<circle cx="657.40" cy="176.28" r="4" fill="#0079c2"/>
+<circle cx="671.22" cy="230.37" r="4" fill="#0079c2"/>
+<circle cx="624.99" cy="287.47" r="4" fill="#0079c2"/>
+<circle cx="712.63" cy="333.13" r="4" fill="#0079c2"/>
+<circle cx="638.77" cy="362.81" r="4" fill="#0079c2"/>
+<circle cx="655.29" cy="429.90" r="4" fill="#0079c2"/>
+<circle cx="584.62" cy="420.11" r="4" fill="#0079c2"/>
+<circle cx="528.42" cy="366.72" r="4" fill="#0079c2"/>
+<circle cx="510.00" cy="376.49" r="4" fill="#0079c2"/>
+<circle cx="499.16" cy="340.92" r="4" fill="#0079c2"/>
+<circle cx="505.14" cy="311.57" r="4" fill="#0079c2"/>
+<circle cx="478.75" cy="331.08" r="4" fill="#0079c2"/>
+<circle cx="380.44" cy="363.17" r="4" fill="#0079c2"/>
+<circle cx="305.11" cy="333.46" r="4" fill="#0079c2"/>
+<circle cx="474.71" cy="298.93" r="4" fill="#0079c2"/>
+<circle cx="474.60" cy="287.83" r="4" fill="#0079c2"/>
+<circle cx="478.42" cy="276.64" r="4" fill="#0079c2"/>
+<circle cx="486.68" cy="267.71" r="4" fill="#0079c2"/>
+<circle cx="502.27" cy="277.68" r="4" fill="#0079c2"/>
+<polygon points="510.00,274.34 528.42,241.28 551.03,240.15 518.29,296.81 532.26,293.84 518.90,302.72 556.45,310.68 547.83,321.28 543.36,332.91 516.82,314.61 511.73,309.91 510.00,309.28 508.38,309.52 506.60,309.30 507.70,305.99 453.66,329.73 431.91,315.23 506.99,303.57 507.05,302.65 507.70,302.01 508.61,301.83 509.25,301.45" fill="#ff9900" fill-opacity="0.46" stroke="#ff9900" stroke-width="3" stroke-linejoin="round"/>
+<rect x="506.50" y="270.84" width="7" height="7" fill="#ff9900"/>
+<rect x="524.92" y="237.78" width="7" height="7" fill="#ff9900"/>
+<rect x="547.53" y="236.65" width="7" height="7" fill="#ff9900"/>
+<rect x="514.79" y="293.31" width="7" height="7" fill="#ff9900"/>
+<rect x="528.76" y="290.34" width="7" height="7" fill="#ff9900"/>
+<rect x="515.40" y="299.22" width="7" height="7" fill="#ff9900"/>
+<rect x="552.95" y="307.18" width="7" height="7" fill="#ff9900"/>
+<rect x="544.33" y="317.78" width="7" height="7" fill="#ff9900"/>
+<rect x="539.86" y="329.41" width="7" height="7" fill="#ff9900"/>
+<rect x="513.32" y="311.11" width="7" height="7" fill="#ff9900"/>
+<rect x="508.23" y="306.41" width="7" height="7" fill="#ff9900"/>
+<rect x="506.50" y="305.78" width="7" height="7" fill="#ff9900"/>
+<rect x="504.88" y="306.02" width="7" height="7" fill="#ff9900"/>
+<rect x="503.10" y="305.80" width="7" height="7" fill="#ff9900"/>
+<rect x="504.20" y="302.49" width="7" height="7" fill="#ff9900"/>
+<rect x="450.16" y="326.23" width="7" height="7" fill="#ff9900"/>
+<rect x="428.41" y="311.73" width="7" height="7" fill="#ff9900"/>
+<rect x="503.49" y="300.07" width="7" height="7" fill="#ff9900"/>
+<rect x="503.55" y="299.15" width="7" height="7" fill="#ff9900"/>
+<rect x="504.20" y="298.51" width="7" height="7" fill="#ff9900"/>
+<rect x="505.11" y="298.33" width="7" height="7" fill="#ff9900"/>
+<rect x="505.75" y="297.95" width="7" height="7" fill="#ff9900"/>
+<text x="490.13" y="262.30" fill="#003366" font-family="Arial Narrow" font-size="14">20%</text>
+<text x="465.26" y="223.60" fill="#003366" font-family="Arial Narrow" font-size="14">40%</text>
+<text x="440.39" y="184.91" fill="#003366" font-family="Arial Narrow" font-size="14">60%</text>
+<text x="415.52" y="146.21" fill="#003366" font-family="Arial Narrow" font-size="14">80%</text>
+<text x="390.65" y="107.51" fill="#003366" font-family="Arial Narrow" font-size="14">100%</text>
+</svg>

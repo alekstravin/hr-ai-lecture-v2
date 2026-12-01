@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Современный ИИ для работы и саморазвития · Александр Травин</title>
+<style>
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES
+   Include this ENTIRE file in every presentation.
+   Slides are authored at 1920×1080 and scaled as a whole.
+   =========================================== */
+
+/* 1. Lock the browser viewport */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 2. Full-window deck viewport */
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 3. Fixed 16:9 design canvas.
+   JavaScript sets transform: translate(...) scale(...). */
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--slide-bg, #fff);
+}
+
+/* 4. Slides stack inside the fixed stage.
+   Content must be laid out at 1920×1080, not reflowed per device. */
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--slide-bg, #fff);
+}
+
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+/* 5. Keep media inside authored slide bounds */
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 6. Presentation chrome stays outside the slide design system */
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* 7. Print one fixed-size slide per page */
+@media print {
+    html,
+    body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-viewport {
+        position: static;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-stage {
+        position: static;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        background: none;
+    }
+
+    .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .deck-controls {
+        display: none !important;
+    }
+}
+
+/* 8. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+@font-face{font-family:"Arial Narrow";src:local("Arial Narrow"),local("ArialNarrow");font-style:normal;font-weight:400;font-display:block}
+@font-face{font-family:"Arial Narrow";src:local("Arial Narrow Bold"),local("ArialNarrow-Bold");font-style:normal;font-weight:700;font-display:block}
+:root{
+ --blue:#0079c2;--navy:#003366;--orange:#ff9900;--green:#99cc00;
+ --yellow:#ffd200;--cyan:#00ccff;--red:#e60046;--purple:#960096;
+ --cream:#ffff9b;--sky:#a0e1ff;--pink:#e66ea5;--leaf:#c8d791;
+ --paper:#fff;--line:rgba(0,51,102,.21);--wash:rgba(160,225,255,.21);
+ --stage-bg:#003366;--slide-bg:var(--paper)
+}
+*{box-sizing:border-box;font-family:"Arial Narrow"}
+html,body{color:var(--navy)}
+button,a{-webkit-tap-highlight-color:transparent}
+button{color:inherit;cursor:pointer}
+a{color:var(--navy);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover,a:focus-visible{color:var(--blue)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+[hidden]{display:none!important}
+.deck-stage{isolation:isolate}
+.deck-chrome{position:absolute;inset:0 0 auto;z-index:5;height:146px;background:var(--paper)}
+.topline{height:80px;padding:0 76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:30px}
+.wordmark{border:0;background:transparent;padding:0;text-align:left;font-size:27px;font-weight:700;text-decoration:none}
+.wordmark::before{content:"";display:inline-block;width:25px;height:7px;background:var(--orange);margin:0 15px 6px 0}
+.utilities,.step-buttons{display:flex;gap:12px;align-items:center}
+.ui-button{background:var(--paper);border:1px solid var(--line);text-align:center;font-size:25px;font-weight:700;padding:9px 18px;line-height:1.05;border-radius:0;text-decoration:none}
+.ui-button:hover,.ui-button:focus-visible{background:var(--wash);color:var(--navy)}
+.ui-button:disabled{opacity:.3;cursor:default}
+.chapter-bar{height:66px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));align-items:stretch;margin:0 76px;border-bottom:1px solid var(--line);position:relative}
+.chapter-bar button{background:transparent;border:0;border-bottom:4px solid transparent;text-align:center;padding:0 8px;white-space:nowrap;font-size:24px;color:rgba(0,51,102,.76)}
+.chapter-bar button:hover,.chapter-bar button[aria-current="true"]{font-weight:700;color:var(--navy);border-bottom-color:var(--blue)}
+.slide{padding:184px 100px 131px;display:flex;flex-direction:column;transition:opacity .15s ease}
+.slide-heading{flex:none}
+.kicker{font-size:23px;font-weight:700;letter-spacing:.07em;margin:0 0 12px;color:var(--blue)}
+.slide-title{font-size:68px;line-height:1.01;margin:0;letter-spacing:-.02em;max-width:1670px;font-weight:700}
+.lead{font-size:35px;line-height:1.19;margin:19px 0 0;max-width:1515px}
+.slide-content{flex:1;min-height:0;margin-top:27px;display:flex;flex-direction:column}
+.completed,.slide:focus{outline:none}
+.slide-foot{position:absolute;left:100px;right:100px;bottom:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:29px;font-size:22px}
+.slide-foot .refs{display:flex;gap:25px;align-items:baseline;flex-wrap:wrap}
+.slide-foot .refs a{color:var(--blue);font-weight:700}
+.bottomline{position:absolute;inset:auto 0 0;height:62px;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:0 76px;z-index:5;font-size:23px}
+.bottomline .step-buttons{justify-content:center}
+.page-progress{position:absolute;top:-2px;left:0;height:3px;background:var(--blue);width:0}
+.counter{min-width:100px;text-align:center}
+.counter{font-variant-numeric:tabular-nums}
+.panel-grid{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:22px;align-content:stretch;flex:1;min-height:0}
+.panel{padding:22px 26px 18px;min-width:0;background:var(--wash);border-top:4px solid var(--blue);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;overflow:hidden}
+.panel:nth-child(3n+2){border-top-color:var(--navy)}
+.panel:nth-child(3n+3){border-top-color:var(--green)}
+.panel h3{margin:0 0 9px;font-size:36px;font-weight:700;line-height:1.06}
+.panel p{font-size:31px;line-height:1.17;margin:0;white-space:pre-line}
+.panel v,.panel .datum{font-size:65px;font-weight:700;line-height:1;margin:0 0 10px;color:var(--blue)}
+.panel a{font-size:24px;margin-top:9px;display:inline-block}
+.panel-grid[data-count="2"] .panel,.panel-grid[data-count="3"] .panel{justify-content:center}
+.panel-grid[data-count="5"],.panel-grid[data-count="6"]{grid-template-rows:repeat(2,minmax(0,1fr))}
+.panel-grid[data-count="1"]{max-width:1250px}
+.panel-compact{gap:15px}
+.panel-compact .panel{padding:19px 20px 14px}
+.panel-compact .panel h3{font-size:32px}
+.panel-compact .panel p{font-size:28px}
+.flow{display:grid;gap:21px;align-content:center;flex:1;min-height:0}
+.flow-item{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:start;gap:17px;padding:20px 22px 22px;border-top:4px solid var(--blue);background:var(--wash);position:relative;min-width:0}
+.flow-item .step-num{font-size:46px;color:var(--blue);font-weight:700;line-height:1.05}
+.flow-item h3{font-size:35px;line-height:1.08;margin:0 0 7px}
+.flow-item p{font-size:29px;line-height:1.16;margin:0}
+.flow-item .step-arrow{display:block;color:var(--blue);font-size:37px;line-height:1.4;margin-top:6px}
+.timeline{list-style:none;padding:17px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:25px 20px;margin:0;flex:1;min-height:0}
+.timeline li{position:relative;padding:15px 18px 12px 18px;border-top:3px solid var(--blue);background:var(--wash)}
+.timeline li::before{content:"";position:absolute;left:18px;top:-8px;width:13px;height:13px;border-radius:50%;background:var(--blue)}
+.timeline li:last-child{border-top-color:var(--orange)}
+.timeline li:last-child::before{background:var(--orange)}
+.timeline time{font-weight:700;font-size:48px;color:var(--blue);display:block;line-height:1.05}
+.timeline h3{font-size:32px;line-height:1.12;margin:7px 0}
+.timeline p{font-size:27px;line-height:1.12;margin:0}
+.hero-quote{margin:auto 0;padding:40px 54px 43px 54px;max-width:1530px;border-left:10px solid var(--orange);background:var(--wash);font-size:55px;line-height:1.1;font-weight:700;white-space:pre-line}
+.hero-quote + .panel-grid{flex:0 1 auto;margin:15px 0 0}
+.stats .panel{border-top-width:8px;justify-content:center}
+.stats .datum{font-size:114px;margin:0 0 18px}
+.stats h3{font-size:40px}
+.stats p{max-width:460px}
+.split{display:grid;grid-template-columns:1.33fr 1fr;gap:37px;height:100%;min-height:0}
+.split.equal{grid-template-columns:1fr 1fr}
+.stack{display:flex;flex-direction:column;gap:15px;min-height:0;min-width:0}
+.stack .panel-grid{gap:12px;grid-template-columns:1fr;grid-auto-rows:auto;align-content:start}
+.stack .panel{min-height:0;padding:17px 22px 14px}
+.stack .panel h3{font-size:32px}
+.stack .panel p{font-size:28px}
+.stack .datum{font-size:58px}
+.callout{padding:18px 24px;border-left:5px solid var(--orange);background:var(--wash);font-size:29px;line-height:1.17;margin:0}
+.media-box{margin:0;min-height:0;display:flex;flex-direction:column;gap:8px;height:100%;overflow:hidden}
+.media-box video,.media-box img,.media-box svg{height:auto;max-height:100%;object-fit:contain;display:block;margin:auto;min-height:0;width:100%}
+.media-box video{flex:1 1 0;background:rgba(0,51,102,.06);object-position:center}
+.media-box figcaption{font-size:22px;flex:none;line-height:1.14}
+.showcase{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.showcase .media-box{padding:13px 15px;border-top:4px solid var(--blue);background:var(--wash)}
+.showcase .media-box video{height:auto}
+.showcase .media-box figcaption strong{font-size:29px}
+.asset-links{display:flex;gap:15px;flex-wrap:wrap;margin-top:18px}
+.asset-links a,.asset-links button{border:1px solid var(--line);background:var(--paper);padding:10px 15px;font-size:25px;font-weight:700;text-decoration:none}
+.asset-links a:hover,.asset-links button:hover{background:var(--wash)}
+.number-label{color:var(--blue);font-weight:700;font-size:27px;margin:0 0 10px;display:block}
+.artboard{display:block;width:100%;height:100%;min-height:0;overflow:visible}
+.radar-svg{width:100%;height:100%;min-height:0;display:block}
+.radar-caption{font-size:22px;margin:3px 0 0;line-height:1.1}
+.radar-metrics{display:flex;align-items:baseline;gap:29px;margin:0}
+.radar-metrics span{display:inline-flex;align-items:baseline;gap:10px;font-size:24px;line-height:1.08}
+.radar-metrics b{font-size:57px;color:var(--blue)}
+.radar-metrics span:last-child b{color:var(--navy)}
+.diagram{display:flex;flex-direction:column;justify-content:center;min-height:0;flex:1}
+.diagram-node{background:var(--wash);border:2px solid var(--line);padding:18px 20px;text-align:center;font-size:32px;line-height:1.08;position:relative}
+.diagram-node strong{display:block;font-size:40px}
+.diagram-arrow{font-size:41px;color:var(--blue);text-align:center;height:51px;line-height:51px}
+.tree-section{display:flex;gap:25px;align-items:start}
+.tree-section > div{flex:1}
+.tree-branch{display:flex;flex-direction:column;justify-content:start}
+.secondary-node{border-color:var(--orange)}
+.decision-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.decision-grid .panel{min-height:158px}
+.lab-code{margin:0;padding:23px 26px;border-left:5px solid var(--blue);font-size:30px;line-height:1.2;background:var(--wash);white-space:pre-wrap}
+.lab-code b{font-size:35px;display:block;margin-bottom:12px}
+.token-pills{display:flex;gap:10px;align-items:center;margin-bottom:23px}
+.token-pills span{padding:8px 17px;border:1px solid var(--line);font-size:37px}
+.token-pills span:nth-child(3n+1){background:var(--sky)}
+.token-pills span:nth-child(3n+2){background:var(--cream)}
+.token-pills span:nth-child(3n+3){background:var(--leaf)}
+.slide.token-slide .panel-grid{flex:1}
+.data-tree{height:100%}
+.cover{padding:211px 100px 115px}
+.cover-layout{display:grid;height:100%;grid-template-columns:1.28fr .88fr;gap:13px;align-items:center}
+.cover-title{font-size:95px;line-height:.98;letter-spacing:-.038em;margin:20px 0 34px;max-width:1040px}
+.cover-author{font-size:39px;font-weight:700;margin:0 0 8px}
+.cover-contact{font-size:29px;line-height:1.12;margin:0;color:var(--navy)}
+.cover-date{font-size:29px;margin:40px 0 0;color:var(--navy)}
+.cover-art{width:100%;height:100%;max-height:790px;display:block}
+.cover-layout .kicker{color:var(--blue);font-size:31px}
+.cover .kicker::before{content:"";display:block;width:67px;height:7px;background:var(--orange);margin-bottom:20px}
+.horse-rule{height:4px;background:var(--orange);width:60px;margin-bottom:18px}
+.sheet{position:absolute;inset:0;z-index:9;background:rgba(0,51,102,.42);display:grid;place-items:center}
+.sheet-panel{width:1480px;max-height:890px;background:var(--paper);padding:31px 42px 38px;display:flex;flex-direction:column;overflow:auto}
+.sheet-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px;gap:25px}
+.sheet-heading h2{margin:0;font-size:50px;line-height:1.05}
+.sheet-body{font-size:30px;line-height:1.25}
+.toc-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 25px}
+.toc-index h3{font-size:28px;margin:12px 0 5px}
+.toc-index button{font-size:23px;display:block;text-align:left;background:transparent;border:0;padding:3px 0;color:var(--navy)}
+.toc-index button:hover{text-decoration:underline}
+.lab-embed{width:100%;height:670px;border:0}
+.reveal-item[aria-hidden="true"]{visibility:hidden}
+.print-footer{display:none}
+@page{size:20in 11.25in;margin:0}
+@media print{
+ body,html,.deck-stage,.deck-viewport,.slide{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .deck-chrome,.bottomline,.sheet{display:none!important}
+ .slide{padding-top:109px;padding-bottom:133px;box-shadow:none}
+ .cover{padding-top:112px}
+ .slide .reveal-item{visibility:visible!important}
+ .slide-foot{bottom:83px}
+ .print-footer{position:absolute;left:100px;right:100px;bottom:42px;border-top:1px solid var(--line);padding-top:9px;display:flex;justify-content:space-between;align-items:center;font-size:20px}
+ .reveal-action,.online-button{display:none!important}
+ .asset-links{gap:14px}
+}
+.divider{padding:184px 100px 100px}
+.divider-layout{height:100%;display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:46px}
+.divider .kicker{font-size:29px;margin:0 0 22px}
+.divider .kicker::before{content:"";display:block;width:61px;height:7px;background:var(--orange);margin-bottom:26px}
+.divider-title{font-size:110px;line-height:.96;letter-spacing:-.043em;margin:0 0 29px}
+.divider-lead{font-size:40px;line-height:1.13;max-width:720px;margin:0}
+.chapter-illustration{display:block;width:100%;height:auto;max-height:100%}
+.chapter-illustration .drawing{fill:none;stroke:var(--navy);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.chapter-illustration .surface{fill:rgba(160,225,255,.35)}
+.chapter-illustration .solid{fill:var(--blue);stroke:var(--blue)}
+.chapter-illustration .marker{fill:var(--orange);stroke:var(--orange)}
+.chapter-illustration .leaf{fill:var(--green);stroke:var(--green)}
+.chapter-illustration .accent{stroke:var(--orange)}
+.chapter-illustration .wire,.chapter-illustration .baseline,.chapter-illustration .guide{fill:none;stroke:var(--blue);stroke-width:1.5;stroke-opacity:.35}
+.chapter-illustration .guide{stroke-dasharray:6 10}
+.book-copy{justify-content:center}
+.book-copy>.panel-grid{align-content:center;flex:0 1 auto}
+.book-copy .panel{min-height:135px}
+.radar-wrap{grid-template-columns:1.57fr 1fr}
+.radar-side{justify-content:center}
+.radar-metrics{gap:20px;align-items:center;flex-wrap:wrap}
+.swatch{width:24px;height:9px;display:inline-block}
+.swatch.blue{background:var(--blue)}
+.swatch.orange{background:var(--orange)}
+.final-quote{font-size:41px;margin:22px 0 0;padding:19px 25px;border-left-width:6px}
+.hr-grid{height:100%;display:flex;flex-direction:column}
+.policy-quote{margin:auto 0 30px}
+.policy-note{margin:0 0 auto;max-width:1530px}
+.rag-example{margin:12px 0 0}
+.tool-connector{font-size:41px;line-height:1;text-align:center;padding:11px 0}
+.diagram > .tree-section > .diagram-node{font-size:29px;flex:1}
+.diagram > .tree-section > .diagram-node strong{font-size:33px}
+
+.slide-content > .panel-grid[data-count="2"],
+.slide-content > .panel-grid[data-count="3"] {align-content:center;grid-auto-rows:minmax(255px,auto)}
+.slide-content > .panel-grid.stats {align-content:stretch;grid-auto-rows:auto}
+.slide-content > .panel-grid[data-count="2"] .panel,
+.slide-content > .panel-grid[data-count="3"] .panel {padding:30px}
+.hr-resources{margin-top:19px}
+.cover-photo{width:100%;margin:0;align-self:center;position:relative}
+.cover-photo img{width:100%;height:694px;display:block;object-fit:cover;object-position:center}
+.cover-photo figcaption{font-size:20px;margin-top:8px;color:var(--navy);text-align:right}
+.cover-photo figcaption a{text-decoration:none}
+.cover-photo figcaption a:hover{text-decoration:underline}
+.divider-layout{grid-template-columns:0.91fr 1.09fr;gap:46px}
+.divider-art{width:100%;height:auto;max-height:700px;object-fit:contain;display:block}
+.divider-title{font-size:104px}
+.cover-vector img{height:694px;object-fit:contain;object-position:center}
+.cover-vector img{height:635px;object-fit:contain;object-position:center}
+.cover-vector figcaption{text-align:center;margin-top:18px}
+.cover-vector img{height:704px;object-fit:contain;object-position:center}
+
+.bottomline{display:flex;justify-content:center;align-items:center}
+.print-footer{justify-content:flex-end}
+.widget{display:flex;flex-direction:column;gap:22px;flex:1;min-height:0}
+.widget-controls{min-width:0;flex:none}
+.widget-pane{min-width:0;min-height:0;flex:1;display:flex;flex-direction:column;justify-content:center}
+.widget-aside{display:grid;grid-template-columns:385px minmax(0,1fr);gap:44px}
+.widget-aside .widget-controls{border-right:1px solid var(--line);padding-right:25px;padding-top:12px}
+.widget-aside .picker-group{flex-direction:column;gap:9px}
+.widget-aside .i-choice{text-align:left;min-height:63px}
+.picker-group{display:flex;flex-wrap:wrap;gap:11px}
+.i-choice{background:#fff;border:1px solid var(--line);border-bottom:3px solid var(--line);padding:11px 20px;font-size:30px;font-weight:700;line-height:1.04;text-align:center}
+.i-choice:hover{border-color:var(--blue)}
+.i-choice[aria-pressed="true"]{color:white;background:var(--navy);border-color:var(--navy);border-bottom-color:var(--orange)}
+.i-choice .choice-caption{display:block;font-size:22px;font-weight:400;margin-bottom:8px;line-height:1.05}
+.interaction-hint{margin:11px 0 0;color:var(--navy);font-size:23px;line-height:1.12}
+.interaction-hint b{color:var(--blue);font-size:25px;display:inline-block;margin-right:5px}
+.slide.active .interaction-hint b{animation:invite .68s cubic-bezier(.2,.8,.2,1) both}
+@keyframes invite{0%{opacity:.15;transform:translateX(-11px)}100%{opacity:1;transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.slide.active .interaction-hint b{animation:none}}
+.story-result{max-width:1250px;border-left:5px solid var(--blue);padding:16px 27px 19px;background:var(--wash);width:100%}
+.story-result h3,.reveal-text h3{margin:0 0 10px;font-size:44px;line-height:1.02}
+.story-result p,.reveal-text p{margin:0;font-size:34px;line-height:1.16}
+.story-result .story-note,.story-note{font-size:27px;line-height:1.2;margin:13px 0 0}
+.intro-composition{display:flex;flex-direction:column;gap:23px;flex:1;min-height:0}
+.intro-definition{padding:21px 29px;background:var(--navy);color:#fff;max-width:1580px;border-left:7px solid var(--orange)}
+.intro-definition .eyebrow{font-size:22px;letter-spacing:.085em;text-transform:uppercase;margin:0 0 9px;color:var(--sky)}
+.intro-definition p:last-child{font-size:36px;font-weight:700;line-height:1.15;margin:0}
+.input-output{display:flex;gap:21px;align-items:center}
+.input-output strong{font-size:35px;padding:13px 16px;border:1px solid var(--line)}
+.input-output>span{font-size:35px;color:var(--blue)}
+.output-list{display:flex;gap:9px;flex-wrap:wrap}
+.output-list span{background:var(--wash);font-size:29px;font-weight:700;padding:11px 15px}
+.intro-examples .widget{gap:13px}
+.intro-examples .story-result{padding:14px 21px}
+.intro-examples .story-result h3{font-size:34px}
+.intro-examples .story-result p{font-size:30px}
+.word-split{display:flex;gap:17px;align-items:center;font-size:62px;flex-wrap:wrap}
+.word-split b{padding:13px 20px;background:var(--wash);border:1px solid var(--line);line-height:1}
+.word-split b:nth-last-child(2){background:var(--cream)}
+.word-split span{color:var(--blue)}
+.typed-text{font-size:57px;font-weight:700;line-height:1.05;max-width:1350px}
+.typed-text em{color:var(--blue);font-style:normal}
+.typed-text span{font-size:31px;display:block;margin-top:16px;color:var(--blue)}
+.token-exhibit,.rag-exhibit,.creation-exhibit{display:grid;gap:24px;min-height:0}
+.compare-evidence{display:flex;gap:32px;align-items:center;min-height:96px;font-size:35px}
+.compare-evidence blockquote{margin:0;padding:19px;border-left:4px solid var(--red);background:var(--wash)}
+.compare-evidence strong{color:var(--navy);background:var(--leaf);padding:17px 22px}
+.mini-route{list-style:none;padding:0;margin:0;display:flex;gap:36px;align-items:stretch}
+.mini-route li{position:relative;flex:1;min-width:0;display:flex;align-items:center;min-height:80px;padding:13px 17px;border-top:3px solid var(--blue);background:var(--wash);font-size:32px;font-weight:700;line-height:1.11}
+.mini-route li.current{border-top-color:var(--orange);background:var(--navy);color:#fff}
+.mini-route li:not(:last-child)::after{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);color:var(--blue);content:"→";font-size:31px}
+.arch-widget .widget-pane,.family-widget .widget-pane,.giga-widget .widget-pane,.data-widget .widget-pane,.mode-widget .widget-pane{gap:21px}
+.system-board{display:grid;grid-template-columns:1.75fr 1fr;gap:19px;align-items:center}
+.harness-shell{border:3px solid var(--line);padding:14px 18px;font-size:25px;background:var(--wash)}
+.harness-shell>span{display:block;font-weight:700;margin-bottom:10px}
+.agent-choice,.model-core,.guard-list{border:1px solid var(--line);background:#fff;padding:11px 16px;margin-top:8px;font-size:29px;line-height:1.1}
+.guard-list{font-size:23px}
+.tool-connection{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:13px}
+.tool-connection div{border-top:3px solid var(--blue);background:var(--wash);font-size:28px;font-weight:700;line-height:1.1;padding:13px}
+.tool-connection span{font-size:27px;font-weight:700;color:var(--blue)}
+.tool-connection b{font-size:32px}
+.system-board[data-focus="0"] .model-core,.system-board[data-focus="1"] .agent-choice,.system-board[data-focus="2"] .harness-shell,.system-board[data-focus="3"] .tool-connection div{border-color:var(--orange);box-shadow:inset 4px 0 var(--orange)}
+.family-board{display:flex;gap:19px;align-items:stretch}
+.family-root{border:2px solid var(--navy);padding:10px 13px 13px;flex:1.33;background:var(--wash)}
+.family-root>strong{font-size:32px;display:block;margin-bottom:8px}
+.family-children{display:grid;grid-template-columns:.75fr 1fr;gap:9px}
+.family-rules,.family-ml,.family-dl,.family-gen{border:1px solid var(--line);background:#fff;padding:10px 13px;font-size:25px;font-weight:700}
+.family-dl{display:block;margin-top:7px;font-size:23px;background:var(--wash)}
+.family-gen{flex:.75;padding:20px;align-content:center;border-color:var(--blue);font-size:27px}
+.family-gen small{font-size:22px;font-weight:400}
+.family-board[data-focus="0"] .family-rules,.family-board[data-focus="1"] .family-ml,.family-board[data-focus="2"] .family-dl,.family-board[data-focus="3"] .family-gen{border-color:var(--orange);box-shadow:inset 3px 0 var(--orange)}
+.time-picker{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;border-top:1px solid var(--line);padding-top:10px}
+.time-picker .i-choice{min-height:95px;align-content:center;padding:11px 7px;font-size:29px}
+.time-picker .choice-caption{font-size:20px}
+.history-exhibit{display:grid;grid-template-columns:.65fr 1fr;gap:32px;align-items:center}
+.history-year{border-top:5px solid var(--orange);padding:16px 12px;color:var(--navy);font-size:94px;font-weight:700;line-height:.98}
+.history-exhibit .story-result{background:none;border-left:0;border-bottom:1px solid var(--line);padding:18px 0}
+.numbered-exhibit{display:grid;grid-template-columns:180px 1fr;align-items:center;gap:32px}
+.numbered-exhibit>span,.incident-mark{color:var(--blue);font-size:130px;line-height:1;font-weight:700}
+.large-prompt blockquote,.tutor-prompt blockquote{margin:0;border-left:7px solid var(--orange);padding:30px 34px;background:var(--navy);color:white;font-size:49px;line-height:1.14;font-weight:700}
+.large-prompt p,.tutor-prompt p{font-size:30px;line-height:1.15;margin:17px 0 0}
+.editorial-table{border-collapse:collapse;width:100%;margin:auto 0;table-layout:fixed;font-size:34px;line-height:1.14}
+.editorial-table th,.editorial-table td{border-block-end:1px solid var(--line);text-align:left;padding:21px 24px;vertical-align:middle}
+.editorial-table thead th{background:var(--navy);color:#fff;font-size:28px;padding-block:13px}
+.editorial-table th:first-child{width:26%}
+.editorial-table tbody th{color:var(--blue)}
+.market-composition{display:flex;flex-direction:column;justify-content:center;flex:1;gap:19px;min-height:0}
+.market-composition .editorial-table{margin:0}
+.market-strip{display:flex;gap:16px;flex-wrap:wrap;margin:0}
+.market-strip span{font-size:23px;font-weight:700;border-left:3px solid var(--orange);padding:4px 11px;background:var(--wash)}
+.giga-route{display:grid;gap:19px}
+.giga-route .asset-links{margin-top:0}
+.study-editorial{display:flex;flex-direction:column;justify-content:center;flex:1;min-height:0}
+.study-line{display:grid;grid-template-columns:106px 455px 1fr;gap:17px;align-items:baseline;border-bottom:1px solid var(--line);padding:22px 10px 20px}
+.study-line:first-child{border-top:1px solid var(--line)}
+.study-line>span{font-size:54px;color:var(--blue);font-weight:700}
+.study-line h3{font-size:39px;margin:0;line-height:1.08}
+.study-line p{font-size:34px;line-height:1.15;margin:0}
+.incident-sheet{display:grid;grid-template-columns:160px 1fr;gap:22px;align-items:center}
+.incident-sheet .story-result{border-color:var(--orange)}
+.policy-frame{background:var(--navy);color:white;padding:38px 52px 44px;border-left:10px solid var(--orange);margin:auto 0;max-width:1550px}
+.policy-eyebrow{color:var(--sky);font-size:25px;font-weight:700;margin:0 0 14px}
+.policy-frame blockquote{margin:0;max-width:1400px;font-size:65px;font-weight:700;line-height:1.05}
+.policy-explanation{font-size:33px;max-width:1300px;line-height:1.14;margin:30px 0 0}
+.radar-widget{gap:14px}
+.radar-spread{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;min-height:0;height:100%;align-items:center}
+.radar-inline{margin:0;min-height:0;max-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.radar-inline svg{width:100%;height:auto;max-height:490px;display:block}
+.radar-inline figcaption{font-size:21px;line-height:1.08;margin:6px 0 0}
+.radar-inline [data-layer]{transition:opacity .2s ease}
+.radar-inline[data-mode="1"] [data-layer="observed"],.radar-inline[data-mode="2"] [data-layer="potential"]{opacity:0}
+.radar-explanation .story-result h3{font-size:36px}
+.radar-explanation .story-result p{font-size:29px}
+.compact-choice .i-choice{padding:10px 16px;font-size:26px}
+.radar-values{display:flex;gap:15px;flex-wrap:wrap;font-size:25px;margin-top:12px}
+.radar-values span{display:inline-flex;gap:8px;align-items:baseline}
+.radar-values b{font-size:41px}
+.radar-explanation .asset-links{margin-top:11px}
+.human-part{padding:15px 20px;margin-top:14px;border:1px solid var(--line);font-size:29px;line-height:1.14}
+.human-part b{color:var(--blue)}
+.human-part p{margin:7px 0 0}
+.stat-spread{display:grid;grid-template-columns:1.29fr 1fr;gap:34px;align-items:center;min-height:0;flex:1}
+.scale-chart{display:grid;gap:15px}
+.scale-row{border-bottom:1px solid var(--line);padding:0 10px 12px}
+.scale-row.selected{border-left:4px solid var(--orange);padding-left:12px}
+.scale-row>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.scale-row h3{font-size:29px;line-height:1.08;margin:0}
+.scale-row strong{font-size:42px}
+.scale-row p{font-size:23px;margin:6px 0 0;line-height:1.08}
+.scale-track{height:13px;background:var(--wash);margin-top:7px}
+.scale-fill{width:var(--pct);height:100%;background:var(--blue)}
+.scale-row:nth-child(2) .scale-fill{background:var(--navy)}
+.scale-row:nth-child(3) .scale-fill{background:var(--orange)}
+.scale-reading{padding:18px 22px;background:var(--navy);color:#fff;border-left:5px solid var(--orange)}
+.scale-reading h3{font-size:31px;margin:0}
+.scale-reading p{font-size:27px;margin:7px 0 14px;line-height:1.16}
+.scale-reading p:last-child{margin-bottom:0}
+.hr-example{display:grid;gap:15px}
+.two-facts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.two-facts p{margin:0;padding:13px 15px;border-top:2px solid var(--line);font-size:28px;line-height:1.16}
+.two-facts b{display:block;color:var(--blue);font-size:25px;margin-bottom:6px}
+.ibm-spread{display:grid;grid-template-columns:.73fr 1fr;gap:36px;flex:1;align-items:center}
+.ibm-figure{background:var(--navy);color:white;border-left:9px solid var(--orange);padding:29px 35px}
+.ibm-figure strong{display:block;font-size:117px;line-height:.98;font-weight:700}
+.ibm-figure p{font-size:37px;line-height:1.06;margin:14px 0}
+.ibm-figure small{font-size:26px;color:var(--sky)}
+.ibm-steps{display:grid;gap:18px}
+.ibm-steps .mini-route{gap:29px}
+.ibm-steps .mini-route li{font-size:26px;min-height:65px;padding:12px}
+.reveal-text{border-top:1px solid var(--line);padding-top:12px}
+.reveal-text h3{font-size:33px;margin-bottom:5px}
+.reveal-text p{font-size:29px}
+.pilot-widget{display:grid;gap:20px;align-content:center;min-height:0;flex:1}
+.pilot-numbers{display:grid;grid-template-columns:1fr 1fr;gap:19px}
+.pilot-numbers>div{border-top:3px solid var(--blue);background:var(--wash);padding:15px 22px}
+.pilot-numbers>div:last-child{border-top-color:var(--orange)}
+.pilot-numbers small{display:block;color:var(--blue);font-size:24px;font-weight:700}
+.pilot-numbers strong{display:block;font-size:68px;line-height:1.02}
+.pilot-numbers p{font-size:25px;margin:7px 0 0}
+.pilot-adjust{display:grid;grid-template-columns:auto minmax(150px,420px) 1fr;align-items:center;gap:7px 20px}
+.pilot-adjust label,.pilot-adjust>p:first-of-type{font-size:32px;font-weight:700;margin:0}
+.pilot-adjust input{width:100%;height:28px;accent-color:var(--blue);margin:0}
+.pilot-adjust .interaction-hint{grid-column:1/-1;margin:0}
+.pilot-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.pilot-metrics>div{border-top:1px solid var(--line);padding:12px 0 0}
+.pilot-metrics h3{font-size:28px;margin:0 0 4px}
+.pilot-metrics p{font-size:25px;line-height:1.14;margin:0}
+.practice-docs{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.practice-docs>div,.practice-check,.practice-quiz{border-top:3px solid var(--blue);background:var(--wash);padding:17px 19px}
+.practice-docs>div:first-child{border-color:var(--line)}
+.practice-docs b,.practice-check h3,.practice-quiz h3{font-size:34px;margin:0}
+.practice-docs p,.practice-check p,.practice-quiz p{font-size:30px;line-height:1.15;margin:9px 0 0}
+.practice-quiz .i-choice{margin:12px 6px 0 0}
+.practice-quiz [data-quiz-answer]{min-height:52px}
+.project-spread{display:grid;grid-template-columns:.94fr 1fr;align-items:center;gap:36px;min-height:0;flex:1}
+.project-spread figure{margin:0;min-height:0}
+.project-spread img{width:100%;height:460px;max-height:100%;object-fit:contain;display:block}
+.project-spread figcaption{font-size:22px;line-height:1.13;margin-top:7px}
+.project-copy,.project-journey{display:grid;align-content:center;gap:16px}
+.project-journey{min-height:0;flex:1}
+.film-workbench{grid-template-columns:1.23fr 1fr}
+.film-scenes{display:flex;flex-direction:column;justify-content:center;gap:9px}
+.film-scenes h3{margin:0 0 3px;font-size:33px}
+.scene-button{font-size:26px;line-height:1.13;display:flex;align-items:baseline;gap:11px;text-align:left;border:1px solid var(--line);background:var(--wash);padding:10px 14px}
+.scene-button b{min-width:134px;flex-shrink:0;color:var(--blue)}
+.scene-button[aria-pressed="true"]{border-left:4px solid var(--orange);background:var(--navy);color:white}
+.scene-button[aria-pressed="true"] b{color:var(--sky)}
+.film-scenes .asset-links{margin-top:7px}
+.decision-exhibit{display:grid;gap:19px}
+.decision-exhibit p{font-size:34px;line-height:1.16;margin:0}
+.decision-exhibit blockquote{margin:0;padding:17px 24px;border-left:6px solid var(--orange);font-size:37px;font-weight:700;background:var(--wash)}
+.intro-composition{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);align-content:start;align-items:stretch;gap:17px 24px}
+.intro-definition{padding:21px 24px;min-width:0}
+.intro-definition p:last-child{font-size:35px}
+.input-output{justify-content:center;align-content:center;display:grid;grid-template-columns:auto 34px auto;gap:10px 12px;border-top:3px solid var(--blue);background:var(--wash);padding:17px 16px}
+.input-output strong{font-size:29px;padding:12px 9px;background:#fff}
+.input-output>span:nth-of-type(2){grid-column:1/-1;text-align:center;line-height:1;transform:rotate(90deg)}
+.input-output .output-list{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.output-list span{background:#fff;font-size:26px;padding:8px 11px;text-align:center;border:1px solid var(--line)}
+.intro-examples{grid-column:1/-1}
+
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+ <main class="deck-stage" id="stage" aria-label="Презентация">
+  <div class="deck-chrome">
+   <div class="topline">
+    <button class="wordmark" id="home">Современный ИИ для работы и саморазвития</button>
+    <div class="utilities">
+     <button class="ui-button" id="toc-button" aria-keyshortcuts="O">Оглавление</button>
+     <a class="ui-button" href="materials/handout.html" target="_blank" rel="noopener">Материалы</a>
+     <button class="ui-button" id="fullscreen" aria-keyshortcuts="F">На весь экран</button>
+    </div>
+   </div>
+   <nav class="chapter-bar" id="chapter-bar" aria-label="Разделы лекции"></nav>
+  </div>
+  <div id="slides"></div>
+  <div class="bottomline">
+   <span class="page-progress" id="progress"></span>
+   <div class="step-buttons">
+    <button class="ui-button" id="prev" aria-label="Предыдущий слайд">←</button>
+    <span class="counter" id="counter" aria-live="polite"></span>
+    <button class="ui-button" id="next" aria-label="Следующий слайд">→</button>
+   </div>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+   <section role="dialog" aria-modal="true" aria-labelledby="sheet-title" class="sheet-panel">
+    <div class="sheet-heading"><h2 id="sheet-title"></h2><button class="ui-button" id="close-sheet">Закрыть</button></div>
+    <div class="sheet-body" id="sheet-body"></div>
+   </section>
+  </div>
+ </main>
+</div>
+<script>
+window.LECTURE = {"sections":[{"label":"Что такое ИИ","start":1},{"label":"Эволюция","start":6},{"label":"Бум ИИ","start":8},{"label":"Агенты","start":10},{"label":"Инструменты","start":14},{"label":"Безопасность","start":18},{"label":"Профессии","start":22},{"label":"Практика HR","start":26},{"label":"Саморазвитие","start":30},{"label":"Первый шаг","start":36}],"slides":[{"title":"Использование современного искусственного интеллекта для решения рабочих задач и саморазвития","lead":"Корпоративный институт","layout":"cover","items":[],"links":[]},{"title":"Что такое ИИ","lead":"Четыре понятия на примере обращения сотрудника","layout":"grid","items":[{"title":"Искусственный интеллект","text":"Система обрабатывает запрос и выдаёт один из результатов: прогноз, контент, рекомендацию или решение."},{"title":"Машинное обучение","text":"Методы учатся на данных. Например, по ранее размеченным обращениям определяют тему нового вопроса."},{"title":"Генеративный ИИ","text":"Модели создают новый материал по запросу: текст, изображение, аудио или код. Например, черновик ответа сотруднику."},{"title":"Большая языковая модель (LLM)","text":"Модель, обученная на больших объёмах данных для работы с языком. Она может составить или сократить текст."}],"links":[{"label":"Определение системы ИИ · OECD","url":"https://oecd.ai/en/wonk/ai-system-definition-update"}],"definition":"Система ИИ — машинная система, которая для явных или подразумеваемых целей определяет по входным данным, как сформировать прогнозы, контент, рекомендации или решения, способные влиять на физическую или виртуальную среду. После внедрения системы различаются степенью автономности и способностью адаптироваться."},{"title":"Токены и контекст","lead":"Токены — единицы обработки текста. Контекст — сведения, доступные модели для этого ответа.","layout":"flow","items":[{"title":"Разбиение","text":"Токен может быть частью слова, целым словом или знаком. Разные токенизаторы могут разбивать один текст по-разному."},{"title":"Продолжение","text":"Модель шаг за шагом предсказывает следующий токен, опираясь на запрос, доступные выдержки и уже написанный текст."},{"title":"Проверка","text":"Сверьте дату, условие и пункт с действующим документом: связный ответ может содержать ошибку."}],"links":[{"label":"Примеры токенизации · OpenAI Cookbook","url":"https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken"}]},{"title":"Промпт, поиск по источникам и дообучение","lead":"Инструкция, найденные сведения и настройка модели влияют на ответ по-разному.","layout":"grid","items":[{"title":"Промпт","text":"Инструкция для текущей задачи: что сделать, в каком формате и с какими ограничениями."},{"title":"RAG · поиск с генерацией","text":"Система ищет нужные фрагменты в источниках и передаёт их модели вместе с запросом."},{"title":"Дообучение (fine-tuning)","text":"На подготовленных примерах заранее меняют параметры модели, чтобы улучшить выполнение повторяющейся задачи."}],"links":[{"label":"Исследование RAG · NeurIPS","url":"https://papers.nips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html"}]},{"title":"Модель, агент и среда выполнения","lead":"Агент выбирает следующий шаг. Среда выполнения задаёт, что ему разрешено.","layout":"flow","items":[{"title":"Модель","text":"По запросу и доступным сведениям предлагает ответ или действие."},{"title":"Агент","text":"Выбирает следующий шаг к цели, учитывает результат и решает, нужно ли искать дальше или остановиться."},{"title":"Харнесс","text":"Среда выполнения задаёт доступные инструменты, лимиты, журнал действий и обязательные проверки."},{"title":"MCP","text":"Стандарт подключения инструментов и источников к приложению. Права доступа настраивают отдельно."}],"links":[{"label":"Model Context Protocol · Anthropic","url":"https://www.anthropic.com/news/model-context-protocol"},{"label":"Харнесс длительной задачи · Anthropic","url":"https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"}]},{"title":"Дерево ИИ","lead":"Машинное обучение — один из подходов, генерация — тип задачи.","layout":"tree","items":[{"title":"Системы на правилах","text":"Заранее записанные правила связывают входные признаки с выводом."},{"title":"Машинное обучение","text":"Алгоритмы находят закономерности на данных и используют их на новых примерах."},{"title":"Глубокое обучение","text":"Вид машинного обучения с многослойными нейросетями для текста, речи и изображений."},{"title":"Генерация","text":"Создание нового материала. Большие языковые модели — один класс моделей для работы с языком."}],"links":[]},{"title":"Как менялись подходы к ИИ","lead":"Семь вех от исследовательской области до массовых приложений.","layout":"timeline","items":[{"title":"Дартмутский семинар","text":"ИИ оформляется как область исследований.","value":"1956"},{"title":"Экспертные системы","text":"Знания специалистов описывают правилами, которые исполняет программа.","value":"1970–1980-е"},{"title":"Статистическое машинное обучение","text":"Обучение на данных расширяет круг задач: от прогнозов до распознавания.","value":"1990–2000-е"},{"title":"AlexNet","text":"Глубокие нейросети показывают заметный скачок в компьютерном зрении.","value":"2012"},{"title":"Transformer","text":"Механизмы внимания помогают модели учитывать связи между частями последовательности.","value":"2017"},{"title":"ChatGPT","text":"Публичный чат упрощает доступ к большим языковым моделям.","value":"2022"},{"title":"Инструменты и агенты","text":"Приложения подключают модели к файлам, поиску и коду.","value":"2024–2026"}],"links":[{"label":"Дартмутский проект","url":"https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"},{"label":"AlexNet · NeurIPS","url":"https://papers.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"},{"label":"Transformer · NeurIPS","url":"https://papers.nips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html"},{"label":"Запуск ChatGPT · OpenAI","url":"https://openai.com/index/chatgpt/"}]},{"title":"Что сделало генеративный ИИ массовым","lead":"Три изменения в возможностях моделей и работе с ними.","layout":"grid","items":[{"title":"Сильнее модели","text":"Новые архитектуры, данные и вычислительные мощности расширили набор задач."},{"title":"Проще интерфейс","text":"Чат позволил задавать задачу обычными словами и уточнять результат по ходу работы."},{"title":"Больше форматов","text":"Приложения связывают текст, изображения, аудио и код с файлами и другими инструментами."}],"links":[]},{"title":"Может ли ИИ улучшать ИИ","lead":"Правка ответа, помощь разработчикам и рекурсивное улучшение — разные уровни.","layout":"flow","items":[{"title":"Правка ответа","text":"Модель получает критерии и переписывает черновик. Параметры модели от этого не меняются."},{"title":"Помощь при разработке","text":"ИИ предлагает варианты кода и алгоритмов. Испытания и оценка помогают выбрать удачные."},{"title":"Рекурсивное улучшение","text":"Улучшенная система помогает строить следующую версию себя. Это исследовательская перспектива."}],"links":[{"label":"AlphaEvolve · исследование Google DeepMind","url":"https://arxiv.org/abs/2506.13131"},{"label":"Рекурсивное улучшение · Anthropic","url":"https://www.anthropic.com/institute/recursive-self-improvement"}]},{"title":"Чат, сценарий, агент","lead":"Сравниваем три открытых курса. На странице одного курса не указана цена.","layout":"grid","items":[{"title":"Чат","text":"Составляет сравнение по доступным материалам и отмечает, что цену подтвердить не удалось."},{"title":"Сценарий","text":"Выполняет заданные шаги: читает страницы, извлекает сроки и цену, отмечает пустые поля."},{"title":"Агент","text":"Может выбрать разрешённый поиск, проверить источник и остановиться с подтверждённым ответом или пометкой о пробеле."}],"links":[{"label":"Workflows and agents · Anthropic","url":"https://www.anthropic.com/research/building-effective-agents"}]},{"title":"Где встречаются агенты","lead":"Их различает набор доступных действий и правила их выполнения.","layout":"grid","items":[{"title":"Корпоративный портал","text":"Искать по правилам и выполнять операции самообслуживания в пределах прав сотрудника."},{"title":"Исследовательский сервис","text":"Найти, открыть и сопоставить несколько источников, подготовить отчёт со ссылками."},{"title":"Редактор кода","text":"Прочитать проект, подготовить правку и запустить разрешённые тесты."}],"links":[{"label":"Агент самообслуживания сотрудников · Microsoft","url":"https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/announcing-general-availability-of-the-employee-self-service-agent-in-microsoft-/4469413"},{"label":"Харнесс · Anthropic","url":"https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"}]},{"title":"Как задать границы агенту","lead":"Выберите небольшой результат, который можно проверить.","layout":"flow","items":[{"title":"Задание","text":"Опишите цель, разрешённые источники, запрещённые действия и условие остановки."},{"title":"Инструменты","text":"Подключите только необходимые действия. Права на чтение и запись задавайте отдельно."},{"title":"Проверка","text":"Задайте предел попыток и определите, при каких пробелах или исключениях вопрос передают человеку."}],"links":[{"label":"GigaChat AI Studio · GigaBlocks","url":"https://aistudio.giga.chat/"},{"label":"Практика сборки агентов · Anthropic","url":"https://www.anthropic.com/research/building-effective-agents"}]},{"title":"Из чего состоит проверяемый промпт","lead":"Укажите задачу, источники и порядок действий при пробеле.","layout":"quote","items":[{"title":"Учебный запрос","text":"«Сравни три открытые программы. Для цены, длительности и формата укажи источник и дату. Пробелы отметь отдельно»."},{"title":"Три теста","text":"Обычный ответ, отсутствующий факт и расхождение между источниками."}],"links":[]},{"title":"Чаты, поиск и региональный доступ","lead":"Назначение сервиса и доступность в регионе проверяйте отдельно.","layout":"grid","items":[{"title":"Ассистенты","text":"ChatGPT, Claude и Gemini помогают работать с текстом и другими форматами."},{"title":"Поиск и исследования","text":"Perplexity и Gemini Deep Research собирают материалы и дают ссылки на источники."},{"title":"Региональные условия","text":"На 1 декабря 2026 года России нет в списках поддержки ChatGPT и OpenAI API, Claude и веб-версии Gemini."}],"links":[{"label":"Регионы · OpenAI","url":"https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories"},{"label":"Регионы · Anthropic","url":"https://www.anthropic.com/legal/supported-regions"},{"label":"Регионы · Gemini","url":"https://support.google.com/gemini/answer/13575153"},{"label":"Режимы работы · Perplexity","url":"https://www.perplexity.ai/en-GB/hub/blog/getting-started-with-perplexity"}]},{"title":"Модели, агрегаторы и локальный запуск","lead":"Сначала выясните, где обрабатываются данные и какие сервисы подключены.","layout":"grid","items":[{"title":"Семейства моделей","text":"DeepSeek и Qwen можно встретить в облачных сервисах и в вариантах для самостоятельного развёртывания."},{"title":"Агрегатор API","text":"OpenRouter даёт общий интерфейс и передаёт запросы выбранным поставщикам моделей."},{"title":"Локальный запуск","text":"Ollama запускает модель на компьютере или сервере. Облачные подключения, права доступа и допуск компании проверяют отдельно."}],"links":[{"label":"DeepSeek","url":"https://www.deepseek.com/en/"},{"label":"Qwen","url":"https://qwenlm.github.io/"},{"label":"OpenRouter","url":"https://openrouter.ai/docs/quickstart"},{"label":"Ollama","url":"https://ollama.com/"}]},{"title":"GigaChat: интерфейс, конструктор, API","lead":"Выбирайте способ работы по задаче. Доступ к данным и действиям настраивается отдельно.","layout":"flow","items":[{"title":"AI Studio","text":"Пробуйте модели и промпты, если среда допущена для этой задачи. Возможности поиска зависят от настроек."},{"title":"GigaBlocks","text":"Собирайте последовательности, условия и подключения. Проверяйте права каждого блока."},{"title":"GigaChat API","text":"Подключайте модель к своему приложению. Права и журнал действий настраиваются в приложении и его инфраструктуре."}],"links":[{"label":"GigaChat AI Studio и GigaBlocks","url":"https://aistudio.giga.chat/"},{"label":"GigaChat API","url":"https://developers.sber.ru/portal/products/gigachat-api"},{"label":"Yandex AI Studio","url":"https://yandex.cloud/ru/docs/stackland/concepts/components/ai-studio"}]},{"title":"Какие инструменты разрешены для работы","lead":"Правило компании","layout":"quote","items":[{"title":"Внешние инструменты","text":"Внешние инструменты ИИ запрещены для рабочих задач, включая обезличенные рабочие черновики."},{"title":"Безопасный маршрут","text":"Проверьте допуск инструмента, задачи и категории данных. Если что-то неясно, выполните задачу обычным способом и уточните у владельца процесса или ИБ."}],"links":[]},{"title":"Куда попадают данные из запроса","lead":"Проверьте весь путь: от ввода до получателя результата.","layout":"flow","items":[{"title":"На входе","text":"Запрос, история, вложения, метаданные и сведения, доступные подключённым инструментам."},{"title":"В системе","text":"Доступ, журналы и сроки хранения зависят от продукта, его настроек и условий договора."},{"title":"На выходе","text":"В ответе могут повториться сведения из источника. Проверьте, кому и в какую систему результат можно передать."}],"links":[]},{"title":"Как защищают данные на практике","lead":"Согласуйте условия до запуска и проверяйте каждый ответ перед использованием.","layout":"grid","items":[{"title":"До запроса","text":"Подтвердите допуск инструмента и категории данных у владельца процесса и ИБ. Оставьте нужный минимум."},{"title":"Во время работы","text":"Ограничьте доступ. Проверьте условия хранения, удаления и ведения журнала."},{"title":"Перед использованием","text":"Сверьте источник и критерии. Спорные случаи и кадровые решения передайте ответственному специалисту."}],"links":[{"label":"Федеральный закон № 152-ФЗ · Минтруд России","url":"https://mintrud.gov.ru/docs/laws/130"}]},{"title":"Три инцидента и три урока для HR","lead":"Утечка, несправедливый отбор и неверный ответ требуют разных проверок.","layout":"grid","items":[{"title":"ChatGPT · раскрытие","text":"После сбоя некоторые пользователи увидели заголовки чужих диалогов."},{"title":"iTutorGroup · найм","text":"EEOC предъявила иск из-за автоматических отказов кандидатам по возрасту. Дело завершилось соглашением на $365 тыс."},{"title":"Air Canada · ответ клиенту","text":"Чатбот сообщил неверные условия льготного тарифа. Трибунал возложил ответственность за ответ на компанию."}],"links":[{"label":"Отчёт об инциденте · OpenAI","url":"https://openai.com/index/march-20-chatgpt-outage/"},{"label":"Соглашение по iTutorGroup · EEOC","url":"https://www.eeoc.gov/newsroom/itutorgroup-pay-365000-settle-eeoc-discriminatory-hiring-suit"},{"label":"Moffatt v. Air Canada · решение трибунала","url":"https://www.thesedonaconference.org/sites/default/files/meeting_paper/Moffet%20v%20AirCanada.pdf#page=3"}]},{"title":"Как безопасно проверить личный прототип","lead":"Начните с вымышленного случая, который можно проверить вручную.","layout":"grid","items":[{"title":"Материалы","text":"Придумайте реалистичные примеры. Используйте вымышленные правила, профили и документы."},{"title":"Доступ","text":"Храните ключи отдельно и ограничивайте права инструментов необходимым минимумом."},{"title":"Результат","text":"Сверяйте источники и права на материалы. Предусмотрите способ сообщить об ошибке."}],"links":[]},{"title":"ИИ и рабочие задачи: данные Anthropic","lead":"Два показателя для групп профессий в США. Оба описывают задачи с учётом их веса.","layout":"radar","items":[{"title":"Теоретический потенциал","text":"Оценка того, какие задачи языковые модели могли бы выполнять по критериям авторов."},{"title":"Наблюдаемое покрытие","text":"Оценка по рабочему использованию Claude. Авторы учитывают вес задачи и способ применения."},{"title":"Компьютерные и математические профессии","text":"94% — потенциальный охват задач. 33% — наблюдаемый охват по данным Claude."}],"links":[{"label":"Исследование Anthropic · Figure 2","url":"https://www.anthropic.com/research/labor-market-impacts"}]},{"title":"Какие задачи меняются в разных отраслях","lead":"Для каждой области выделите конкретную операцию и способ проверки.","layout":"grid","items":[{"title":"Офис","text":"Черновики, поиск правил, извлечение и сводка сведений."},{"title":"Разработка","text":"Черновик, объяснение и тестирование кода."},{"title":"Образование","text":"Упражнения, учебные диалоги и черновик обратной связи."},{"title":"Промышленность и медицина","text":"Подготовка документации и отдельные операции в разрешённой среде."}],"links":[{"label":"Глобальная оценка · МОТ и NASK","url":"https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure"},{"label":"Ранние данные по рынку труда · Anthropic","url":"https://www.anthropic.com/research/labor-market-impacts"}]},{"title":"Как меняется работа специалиста","lead":"Разложите роль на отдельные задачи. Например, на три этапа ответа новичку.","layout":"flow","items":[{"title":"Найти правило","text":"Уточните вопрос и найдите действующую памятку."},{"title":"Подготовить черновик","text":"Коротко ответьте со ссылкой и проверьте, что пункт применим."},{"title":"Решить, что делать с исключением","text":"Если правила для филиала нет или оно спорное, передайте вопрос владельцу процесса."}],"links":[]},{"title":"Как организации России используют ИИ","lead":"Данные Росстата за 2025 год, расчёты ИСИЭЗ НИУ ВШЭ. У каждого показателя своя база.","layout":"stats","items":[{"title":"Крупные и средние организации","text":"Доля использовавших ИИ среди обследованных крупных и средних организаций.","value":"5,2%"},{"title":"Организации с численностью свыше 500 человек","text":"Доля использовавших ИИ среди организаций этой размерной группы.","value":"17%"},{"title":"Организации, которые уже используют ИИ","text":"Примерно половина этой группы применяет его в управлении персоналом.","value":"≈ ½"}],"links":[{"label":"Исследование ИСИЭЗ ВШЭ по данным Росстата","url":"https://issek.hse.ru/news/1203025244.html"}]},{"title":"Пять задач для HR-помощника","lead":"Начните с вымышленного кейса. Проверку и кадровые решения оставьте специалисту.","layout":"grid","items":[{"title":"Подбор","text":"Попробуйте подготовить черновик вакансии или вопросы по утверждённому профилю роли."},{"title":"Адаптация","text":"Попробуйте ответить новичку по памятке, указав версию и пункт."},{"title":"Обучение","text":"Попробуйте составить учебный кейс, тест и объяснение правильного ответа."},{"title":"HR-сервис","text":"Предложите категорию и черновик ответа на вопрос о компенсации интернета. Если правило не найдено, передайте вопрос специалисту."},{"title":"Аналитика","text":"На учебных агрегированных данных сформулируйте наблюдение и сверьте расчёт с отчётом."}],"links":[]},{"title":"IBM AskHR: от справочника к HR-сервису","lead":"Показатель IBM описывает масштаб использования сервиса.","layout":"stats","items":[{"title":"Пользовательских сообщений за 2025 год","text":"По данным IBM. Одно обращение может включать несколько сообщений.","value":"16+ млн"},{"title":"Что делает сервис","text":"Отвечает на вопросы, выполняет отдельные операции в кадровой системе и помогает обратиться к специалисту."},{"title":"С чего начать пилот","text":"Возьмите один учебный вопрос о льготе. Найдите действующий пункт и передайте вопрос специалисту, если правила недостаточно."}],"links":[{"label":"Описание AskHR · IBM","url":"https://www.ibm.com/case-studies/ibm-transformation/ask-hr"}]},{"title":"Как измерить результат HR-пилота","lead":"Сравните сопоставимые учебные обращения с помощником и без него.","layout":"quote","items":[{"title":"Скорость и проверка","text":"Измеряйте время от получения вопроса до принятия проверенного ответа. Включайте время проверки."},{"title":"Качество и эскалация","text":"Корректные ссылки из всех ссылок. Выполненные обязательные передачи из всех обязательных. Лишние передачи считайте отдельно."}],"links":[]},{"title":"Офлайн-практика: две версии памятки","lead":"Локальная симуляция на вымышленных памятках без вызова модели. Можно выбрать ответ или наблюдать за разбором.","layout":"practice","items":[{"title":"Источники","text":"Прочитайте дату каждой памятки и условие замены."},{"title":"Черновик","text":"Укажите документ, дату и пункт, на которых основан ответ."},{"title":"Проверка","text":"Если в источниках нет правила, сформулируйте вопрос кадровому специалисту."}],"links":[]},{"title":"Самообучение с ИИ","lead":"Выберите небольшой навык, попробуйте сами и запросите обратную связь.","layout":"quote","items":[{"title":"Освоить навык","text":"«Дай одно задание без подсказки. После моей попытки проверь результат по двум критериям и предложи следующий шаг»."},{"title":"Отрепетировать разговор","text":"«Сыграй собеседника. После пяти реплик предложи две конкретные правки и повтори сцену с усложнением»."}],"links":[]},{"title":"Winebot: прототип из личного интереса","lead":"Задача: собрать публичные анонсы дегустаций в карточки, которые можно проверить.","layout":"projects","items":[{"title":"Собрать","text":"Найти публичные анонсы дегустаций."},{"title":"Структурировать","text":"Привести сведения к одному формату и убрать дубли."},{"title":"Проверить","text":"Сверить дату, место и детали карточки с первоисточником."}],"links":[]},{"title":"QuoWork: от задачи к списку шагов","lead":"В прототипе планировщика человек видит и проверяет черновик до сохранения.","layout":"projects","items":[{"title":"Выбрать задачу","text":"Пользователь просит разбить большую задачу на шаги."},{"title":"Получить черновик","text":"GigaChat предлагает подзадачи и названия."},{"title":"Подтвердить запись","text":"Пользователь правит список и только затем создаёт подзадачи."}],"links":[{"label":"QuoWork · страница проекта","url":"https://quowork.duckdns.org/"}]},{"title":"Два примера видеопроектов","lead":"Короткая анимация и фильм с производственным разбором.","layout":"film","items":[{"title":"Грибной суп с пряностями","text":"Короткая анимация с Remotion: ритм, текст и движение."},{"title":"Calcasieu Pass","text":"Фильм с подобранными кадрами и производственным разбором."}],"links":[{"label":"Портфолио Александра Травина","url":"https://alekstravin.github.io/video-portfolio/"}]},{"title":"Как устроен видеоконвейер","lead":"На каждом этапе появляется материал, который можно сверить с планом.","layout":"flow","items":[{"title":"Бриф","text":"Аудитория, результат обучения и факты."},{"title":"Сценарий","text":"Раскадровка, длительность сцен и текст диктора."},{"title":"Материал","text":"Кадры, движение, голос и титры."},{"title":"Сборка","text":"Собранный ролик и варианты для сравнения."}],"links":[]},{"title":"«Фильтр или сортировка?»","lead":"Короткий микроурок на трёх вымышленных строках.","layout":"film","items":[{"title":"Вопрос","text":"Как показать только готовые заказы?"},{"title":"Фильтр","text":"Показываем строки с нужным статусом."},{"title":"Сортировка","text":"Меняем порядок строк по сумме."},{"title":"Проверка","text":"Выбираем действие и смотрим разбор."}],"links":[]},{"title":"Что я попробую на этой неделе","lead":"Выберите одну задачу и заранее решите, как проверить результат.","layout":"flow","items":[{"title":"Рабочая задача","text":"Согласуйте задачу, инструмент и данные. Если допуска пока нет, продолжайте обычным способом и обсудите пилот с владельцем процесса или ИБ."},{"title":"Личная цель","text":"Выберите небольшой навык или творческий проект. Начните с одного вымышленного примера в доступной среде."},{"title":"Критерий результата","text":"Запишите ожидаемый результат и действие, которым проверите его."}],"links":[]}],"radarMarkup":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1030 621\" role=\"img\" aria-label=\"Паутинковая диаграмма Anthropic, рисунок 2. Сравнение теоретического и наблюдаемого покрытия задач по 22 группам профессий\">\n\u003ccircle cx=\"510\" cy=\"304\" r=\"46.0\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".24\" stroke-width=\"1.35\"/>\n\u003ccircle cx=\"510\" cy=\"304\" r=\"92.0\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".24\" stroke-width=\"1.35\"/>\n\u003ccircle cx=\"510\" cy=\"304\" r=\"138.0\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".24\" stroke-width=\"1.35\"/>\n\u003ccircle cx=\"510\" cy=\"304\" r=\"184.0\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".24\" stroke-width=\"1.35\"/>\n\u003ccircle cx=\"510\" cy=\"304\" r=\"230.0\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".24\" stroke-width=\"1.35\"/>\n\u003cpath d=\"M510,304L510.00,74.00\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"510.00\" y=\"61.60\" text-anchor=\"middle\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Управление\u003c/text>\n\u003cpath d=\"M510,304L574.80,83.32\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"579.98\" y=\"71.66\" text-anchor=\"start\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Бизнес и финансы\u003c/text>\n\u003cpath d=\"M510,304L634.35,110.51\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"644.30\" y=\"101.03\" text-anchor=\"start\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">IT и математика\u003c/text>\n\u003cpath d=\"M510,304L683.82,153.38\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"697.73\" y=\"147.33\" text-anchor=\"start\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Инженерия\u003c/text>\n\u003cpath d=\"M510,304L719.22,208.45\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"735.95\" y=\"206.81\" text-anchor=\"start\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Науки\u003c/text>\n\u003cpath d=\"M510,304L737.66,271.27\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"755.87\" y=\"274.65\" text-anchor=\"start\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Соцслужбы\u003c/text>\n\u003cpath d=\"M510,304L737.66,336.73\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"755.87\" y=\"345.35\" text-anchor=\"start\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Право\u003c/text>\n\u003cpath d=\"M510,304L719.22,399.55\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"735.95\" y=\"413.19\" text-anchor=\"start\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Образование\u003c/text>\n\u003cpath d=\"M510,304L683.82,454.62\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"697.73\" y=\"472.67\" text-anchor=\"start\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Искусство и медиа\u003c/text>\n\u003cpath d=\"M510,304L634.35,497.49\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"644.30\" y=\"518.97\" text-anchor=\"start\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Врачи и медсёстры\u003c/text>\n\u003cpath d=\"M510,304L574.80,524.68\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"579.98\" y=\"548.34\" text-anchor=\"start\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Медпомощь\u003c/text>\n\u003cpath d=\"M510,304L510.00,534.00\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"510.00\" y=\"558.40\" text-anchor=\"middle\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Службы защиты\u003c/text>\n\u003cpath d=\"M510,304L445.20,524.68\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"440.02\" y=\"548.34\" text-anchor=\"end\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Общепит\u003c/text>\n\u003cpath d=\"M510,304L385.65,497.49\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"375.70\" y=\"518.97\" text-anchor=\"end\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Благоустройство\u003c/text>\n\u003cpath d=\"M510,304L336.18,454.62\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"322.27\" y=\"472.67\" text-anchor=\"end\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Бытовые услуги\u003c/text>\n\u003cpath d=\"M510,304L300.78,399.55\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"284.05\" y=\"413.19\" text-anchor=\"end\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Продажи\u003c/text>\n\u003cpath d=\"M510,304L282.34,336.73\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"264.13\" y=\"345.35\" text-anchor=\"end\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Офис и администрирование\u003c/text>\n\u003cpath d=\"M510,304L282.34,271.27\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"264.13\" y=\"274.65\" text-anchor=\"end\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Сельское хозяйство\u003c/text>\n\u003cpath d=\"M510,304L300.78,208.45\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"284.05\" y=\"206.81\" text-anchor=\"end\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Строительство\u003c/text>\n\u003cpath d=\"M510,304L336.18,153.38\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"322.27\" y=\"147.33\" text-anchor=\"end\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Монтаж и ремонт\u003c/text>\n\u003cpath d=\"M510,304L385.65,110.51\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"375.70\" y=\"101.03\" text-anchor=\"end\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Производство\u003c/text>\n\u003cpath d=\"M510,304L445.20,83.32\" fill=\"none\" stroke=\"#003366\" stroke-opacity=\".18\" stroke-width=\"1.3\"/>\n\u003ctext x=\"440.02\" y=\"71.66\" text-anchor=\"end\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"20\">Транспорт\u003c/text>\n\u003cpolygon points=\"510.00,94.43 570.96,96.41 626.89,122.12 657.40,176.28 671.22,230.37 624.99,287.47 712.63,333.13 638.77,362.81 655.29,429.90 584.62,420.11 528.42,366.72 510.00,376.49 499.16,340.92 505.14,311.57 478.75,331.08 380.44,363.17 305.11,333.46 474.71,298.93 474.60,287.83 478.42,276.64 486.68,267.71 502.27,277.68\" fill=\"#0079c2\" fill-opacity=\"0.24\" stroke=\"#0079c2\" stroke-width=\"3\" stroke-linejoin=\"round\" data-layer=\"potential\"/>\n\u003ccircle cx=\"510.00\" cy=\"94.43\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"570.96\" cy=\"96.41\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"626.89\" cy=\"122.12\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"657.40\" cy=\"176.28\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"671.22\" cy=\"230.37\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"624.99\" cy=\"287.47\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"712.63\" cy=\"333.13\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"638.77\" cy=\"362.81\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"655.29\" cy=\"429.90\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"584.62\" cy=\"420.11\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"528.42\" cy=\"366.72\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"510.00\" cy=\"376.49\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"499.16\" cy=\"340.92\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"505.14\" cy=\"311.57\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"478.75\" cy=\"331.08\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"380.44\" cy=\"363.17\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"305.11\" cy=\"333.46\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"474.71\" cy=\"298.93\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"474.60\" cy=\"287.83\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"478.42\" cy=\"276.64\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"486.68\" cy=\"267.71\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003ccircle cx=\"502.27\" cy=\"277.68\" r=\"4\" fill=\"#0079c2\" data-layer=\"potential\"/>\n\u003cpolygon points=\"510.00,274.34 528.42,241.28 551.03,240.15 518.29,296.81 532.26,293.84 518.90,302.72 556.45,310.68 547.83,321.28 543.36,332.91 516.82,314.61 511.73,309.91 510.00,309.28 508.38,309.52 506.60,309.30 507.70,305.99 453.66,329.73 431.91,315.23 506.99,303.57 507.05,302.65 507.70,302.01 508.61,301.83 509.25,301.45\" fill=\"#ff9900\" fill-opacity=\"0.46\" stroke=\"#ff9900\" stroke-width=\"3\" stroke-linejoin=\"round\" data-layer=\"observed\"/>\n\u003crect x=\"506.50\" y=\"270.84\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"524.92\" y=\"237.78\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"547.53\" y=\"236.65\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"514.79\" y=\"293.31\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"528.76\" y=\"290.34\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"515.40\" y=\"299.22\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"552.95\" y=\"307.18\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"544.33\" y=\"317.78\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"539.86\" y=\"329.41\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"513.32\" y=\"311.11\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"508.23\" y=\"306.41\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"506.50\" y=\"305.78\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"504.88\" y=\"306.02\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"503.10\" y=\"305.80\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"504.20\" y=\"302.49\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"450.16\" y=\"326.23\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"428.41\" y=\"311.73\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"503.49\" y=\"300.07\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"503.55\" y=\"299.15\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"504.20\" y=\"298.51\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"505.11\" y=\"298.33\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003crect x=\"505.75\" y=\"297.95\" width=\"7\" height=\"7\" fill=\"#ff9900\" data-layer=\"observed\"/>\n\u003ctext x=\"490.13\" y=\"262.30\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"14\">20%\u003c/text>\n\u003ctext x=\"465.26\" y=\"223.60\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"14\">40%\u003c/text>\n\u003ctext x=\"440.39\" y=\"184.91\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"14\">60%\u003c/text>\n\u003ctext x=\"415.52\" y=\"146.21\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"14\">80%\u003c/text>\n\u003ctext x=\"390.65\" y=\"107.51\" fill=\"#003366\" font-family=\"Arial Narrow\" font-size=\"14\">100%\u003c/text>\n\u003c/svg>"};
+</script>
+<script>
+"use strict";
+const {sections, slides, radarMarkup} = window.LECTURE;
+const el = id => document.getElementById(id);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const safeUrl = value => /^(https:\/\/|mailto:|materials\/|media\/)/.test(value ?? "") ? esc(value) : "#";
+const link = (label,url,extra="") => '<a href="'+safeUrl(url)+'" target="_blank" rel="noopener" '+extra+'>'+esc(label)+'</a>';
+const numeral = n => String(n).padStart(2,"0");
+const chapters = [
+ {},
+ {title:"Как развивался ИИ", art:"evolution", caption:"Эволюция", question:"Как разные подходы стали частью повседневности?"},
+ {title:"Почему ИИ стал массовым", art:"improve", caption:"Бум генеративного ИИ", question:"Что уже умеет ИИ в разработке самого ИИ?"},
+ {title:"Агентный ИИ", art:"agent", caption:"Агенты", question:"Что меняется, когда модель получает инструменты?"},
+ {title:"Рынок инструментов", art:"tools", caption:"Инструменты", question:"Как выбрать сервис, модель и среду работы?"},
+ {title:"Этика и безопасность", art:"shield", caption:"Данные и ответственность", question:"Что происходит с данными, когда мы отправляем запрос?"},
+ {title:"Профессии и внедрение", art:"labor", caption:"Рынок труда", question:"Какие рабочие задачи уже меняются?"},
+ {title:"Практика HR", art:"practice", caption:"Рабочие задачи", question:"Где ИИ может помочь кадровому специалисту?"},
+ {title:"Саморазвитие с ИИ", art:"learning", caption:"Личные проекты", question:"Как превратить любопытство в новый навык или продукт?"},
+ {title:"Первый шаг", art:"road", caption:"От лекции к практике", question:"Какой эксперимент будет посильным на этой неделе?"}
+];
+
+const art = {
+ book: '<path d="M388 187C323 139 250 129 154 157v262c94-29 173-18 234 28c65-46 141-57 235-28V157c-95-28-170-18-235 30Z" class="surface"/><path d="M388 187v260M190 219c61-13 110-9 163 18M190 258c61-13 110-9 163 18M190 298c61-13 110-9 163 18M426 242l110-38m-109 74l110-38m-109 75l110-38"/><path d="M514 156v118l33-24l31 14V158" fill="#ff9900" stroke="#ff9900"/><path d="M150 457h473"/>'
+};
+function illustration(key) {
+ return '<svg class="chapter-illustration" viewBox="0 0 780 620" aria-hidden="true"><path class="baseline" d="M78 564H705M78 584H516"/><path class="guide" d="M107 369V112h151M651 462v60h52"/><g class="drawing">'+art[key]+'</g></svg>';
+}
+const book = {
+ title:"Как я написал книгу «ИИ в Excel»", lead:"",
+ items:[{title:"Мой вклад",text:"Все идеи и опыт работы в MS Excel — мои."},{title:"Роль ИИ",text:"Все материалы проверял на фокус-группах с ИИ."}],
+ layout:"book", links:[]
+};
+const pages = [];
+const chapterStarts = [];
+slides.forEach((source,index) => {
+ const n = index + 1;
+ const section = sections.findLastIndex(item => item.start <= n);
+ const start = sections[section].start === n;
+ if (start) {
+  chapterStarts[section] = pages.length;
+  if (section) pages.push({kind:"divider",section});
+ }
+ pages.push({kind:"slide",section,source,n});
+ if (n === 30) pages.push({kind:"slide",section,source:book,n:0});
+});
+function itemCard(item, extra="") {
+ return '<article class="panel '+extra+'">'+(item.value ? '<div class="datum">'+esc(item.value)+'</div>' : '')+
+  (item.title ? '<h3>'+esc(item.title)+'</h3>' : '')+(item.text ? '<p>'+esc(item.text)+'</p>' : '')+
+  (item.url ? link("Открыть",item.url) : '')+'</article>';
+}
+function grid(items,extra="", forcedColumns) {
+ const columns = forcedColumns ?? (items.length < 4 ? Math.max(1,items.length) : items.length === 4 ? 2 : 3);
+ return '<div class="panel-grid '+extra+'" data-count="'+items.length+'" style="--cols:'+columns+'">'+items.map(item => itemCard(item)).join("")+'</div>';
+}
+function media(src,poster,title,description,track) {
+ return '<figure class="media-box"><video controls preload="none" playsinline poster="'+safeUrl(poster)+'" aria-label="'+esc(title)+'">'+
+ '<source src="'+safeUrl(src.replace(/\.mp4$/i,".webm"))+'" type="video/webm"><source src="'+safeUrl(src)+'" type="video/mp4">'+
+ (track ? '<track kind="subtitles" srclang="ru" label="Русский" src="'+safeUrl(track)+'">' : '')+'</video>'+
+ '<figcaption><strong>'+esc(title)+'</strong><br>'+esc(description)+'</figcaption></figure>';
+}
+const widgetScenes = new Map();
+const textBlock = (label, text) => '<section class="reveal-text"><h3>'+esc(label)+'</h3><p>'+esc(text)+'</p></section>';
+const route = (steps, active=-1) => '<ol class="mini-route">'+steps.map((step,i)=>'<li'+(i===active?' class="current"':'')+'>'+esc(step)+'</li>').join("")+'</ol>';
+const pickers = (choices,style="",aria="Выберите вариант") => '<div class="picker-group '+style+'" role="group" aria-label="'+esc(aria)+'">'+choices.map((choice,i)=>{
+ const item = typeof choice==="object" ? choice : {title:choice};
+ return '<button type="button" class="i-choice" data-select="'+i+'" aria-pressed="'+(i===0)+'">'+(item.caption?'<span class="choice-caption">'+esc(item.caption)+'</span>':'')+'<span>'+esc(item.title)+'</span></button>';
+}).join("")+'</div>';
+function widget(name,choices,panel,{hint="Выберите вариант",skin="",pickerSkin="",aside=false}={}) {
+ widgetScenes.set(name,{panel,length:choices.length});
+ const controls = pickers(choices,pickerSkin,hint);
+ return '<div class="widget '+skin+(aside?' widget-aside':'')+'" data-widget="'+name+'" data-current="0">'+
+  '<div class="widget-controls">'+controls+'<p class="interaction-hint"><b aria-hidden="true">→</b> '+esc(hint)+'</p></div>'+
+  '<div class="widget-pane" data-pane aria-live="polite">'+panel(0)+'</div></div>';
+}
+const story = (title,body,note="")=>'<div class="story-result"><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p>'+(note?'<p class="story-note">'+esc(note)+'</p>':'')+'</div>';
+const itemPair = (source,i) => {
+ const item=source.items[i];
+ return item ? {title:item.title,text:item.text} : {title:"",text:""};
+};
+const explain = (source,i,note="")=>{ const item=itemPair(source,i); return story(item.title,item.text,note); };
+function introConcepts(s) {
+ const definition = s.definition || "Система ИИ — машинная система, которая по входным данным определяет, как получить результат для поставленной или подразумеваемой цели.";
+ const results = ["Прогноз","Контент","Рекомендация","Решение"];
+ return '<div class="intro-composition"><div class="intro-definition"><p class="eyebrow">Определение ОЭСР · кратко</p><p>'+esc(definition)+'</p></div>'+
+ '<div class="input-output"><strong>Входные данные</strong><span aria-hidden="true">→</span><strong>Система ИИ</strong><span aria-hidden="true">→</span>'+
+ '<div class="output-list">'+results.map(r=>'<span>'+r+'</span>').join("")+'</div></div>'+
+ '<div class="intro-examples">'+widget("concepts",s.items.slice(1).map(x=>x.title),i=>'<div class="story-result concept-example"><p>'+esc(s.items[i+1].text)+'</p></div>',{hint:"Выберите понятие — откроется пример",skin:"concept-switch"})+'</div></div>';
+}
+function tokenLesson(s) {
+ const chips = '<div class="word-split" aria-label="Пример токенизации слова tiktoken"><b>tiktoken</b><span aria-hidden="true">→</span><b>t</b><b>ikt</b><b>oken</b></div>';
+ const illustrations = [
+  chips,
+  '<div class="typed-text">После утверждения заявку нужно <em>…</em><span>проверить · зарегистрировать · переслать</span></div>',
+  '<div class="compare-evidence"><blockquote>Срок подачи — 30 дней.</blockquote><strong>В источнике: 10 рабочих дней</strong></div>'
+ ];
+ return widget("tokens",["Разбиение","Продолжение","Проверка"],i=>'<div class="token-exhibit">'+illustrations[i]+explain(s,i)+'</div>',{hint:"Пройдите три шага",skin:"token-widget"});
+}
+function ragLesson(s) {
+ const steps = [
+  ["Задание","Модель","Ответ в нужной форме"],
+  ["Вопрос","Поиск по документам","Фрагмент + источник","Ответ"],
+  ["Примеры с разметкой","Дообучение модели","Работа на новых данных"]
+ ];
+ return widget("rag",s.items.map(x=>x.title),i=>'<div class="rag-exhibit">'+route(steps[i],i===1?1:-1)+explain(s,i,
+   ["Пример: сформулировать вакансию по заданной структуре.","Пример: ответить по действующему регламенту и сослаться на пункт.","Пример: улучшить классификацию обращений на наборе размеченных примеров."][i])+'</div>',
+  {hint:"Переключите подход: схема перестроится",skin:"rag-widget"});
+}
+function systemLesson(s) {
+ const view = (i) => '<div class="system-board" data-focus="'+i+'">'+
+  '<div class="harness-shell"><span>Харнесс · среда исполнения</span><div class="agent-choice">Агент · выбирает следующий шаг</div><div class="model-core">Модель · обрабатывает запрос</div><div class="guard-list">Доступы · лимиты · журнал · проверки</div></div>'+
+  '<div class="tool-connection"><span>MCP</span><b aria-hidden="true">⇄</b><div>База знаний<br>и инструменты</div></div>'+
+  '</div>'+explain(s,i);
+ return widget("arch",s.items.map(x=>x.title),view,{hint:"Нажмите на компонент — увидите его роль",aside:true,skin:"arch-widget"});
+}
+function familyLesson(s) {
+ const branches = ["Правила","Машинное обучение","Глубокое обучение","Генерация"];
+ const index=[0,1,2,3];
+ return widget("families",branches,i=>'<div class="family-board" data-focus="'+i+'">'+
+  '<div class="family-root"><strong>ИИ</strong><div class="family-children"><span class="family-rules">Системы на правилах</span><div class="family-ml">Машинное обучение<span class="family-dl">Глубокое обучение</span></div></div></div>'+
+  '<div class="family-gen">Генерация — тип задачи<br><small>LLM — один класс моделей для языка</small></div></div>'+explain(s,index[i]),
+  {hint:"Выберите ветвь и посмотрите, где она находится",aside:true,skin:"family-widget"});
+}
+function timelineLesson(s) {
+ const timelineOptions = s.items.map(item=>({title:item.value || item.title,caption:item.value?item.title:""}));
+ return widget("history",timelineOptions,i=>'<div class="history-exhibit"><div class="history-year">'+esc(s.items[i].value)+'</div>'+
+  explain(s,i)+'</div>',{hint:"Перейдите по вехам",skin:"history-widget",pickerSkin:"time-picker"});
+}
+function agentModes(s) {
+ const modes = [
+  {steps:["Запрос","Ответ по доступным данным"],note:"Если цены в контексте нет, ассистент сообщает, что не может её подтвердить."},
+  {steps:["Прочитать 3 страницы","Извлечь сроки и цену","Заполнить таблицу"],note:"В заранее заданной цепочке пустая цена попадает в поле «нет данных»."},
+  {steps:["Прочитать страницу","Найти недостающую цену","Проверить источник","Остановиться"],note:"При пробеле агент пробует разрешённый поиск, затем сообщает, что проверить не удалось."}
+ ];
+ return widget("modes",s.items.map(x=>x.title),i=>route(modes[i].steps)+explain(s,i,modes[i].note),
+  {hint:"Смените режим и сравните, что произойдёт при пробеле",skin:"mode-widget"});
+}
+function agentIntegrity(s) {
+ const examples = [
+  "Пример цели: сравнить три открытых курса по цене и формату.",
+  "Пример доступа: читать только названные страницы. Запись и рассылка отключены.",
+  "Пример остановки: после трёх попыток отметить пробел и вернуть черновик человеку."
+ ];
+ return widget("agent-build",s.items.map(x=>x.title),i=>'<div class="numbered-exhibit"><span aria-hidden="true">'+numeral(i+1)+'</span>'+explain(s,i,examples[i])+'</div>',
+  {hint:"Откройте каждый шаг сборки",aside:true,skin:"build-widget"});
+}
+function promptLesson(s) {
+ const examples = [
+  ["Задача","Сравни три открытые программы обучения по цене, длительности и формату."],
+  ["Основание","Пользуйся указанными страницами. Для каждой цифры приведи ссылку и дату."],
+  ["Проверка","Пометь пробелы. При конфликте покажи оба источника. Остановись, когда заполнены три строки."]
+ ];
+ return widget("prompt",examples.map(x=>x[0]),i=>'<div class="large-prompt"><blockquote>«'+esc(examples[i][1])+'»</blockquote>'+
+  '<p>Тесты для запроса: обычный ответ, отсутствующий факт, противоречие.</p></div>',
+  {hint:"Разберите задание по частям",aside:true,skin:"prompt-widget"});
+}
+function referenceTable(items,labels,kind="") {
+ return '<table class="editorial-table '+kind+'"><thead><tr><th scope="col">'+esc(labels[0])+'</th><th scope="col">'+esc(labels[1])+'</th></tr></thead>'+
+  '<tbody>'+items.map(x=>'<tr><th scope="row">'+esc(x.title)+'</th><td>'+esc(x.text)+'</td></tr>').join("")+'</tbody></table>';
+}
+function market(s,n) {
+ const routes=[["ChatGPT · Claude · Gemini","Perplexity · Gemini Deep Research","Официальные списки стран"],["Модель на платформе","Запрос через агрегатор","Локальный запуск"]];
+ return '<div class="market-composition">'+referenceTable(s.items,n===14?["Класс","Что даёт и куда смотреть"]:["Способ","Что меняется при выборе"],"market-table")+
+  '<p class="market-strip">'+routes[n-14].map(x=>'<span>'+esc(x)+'</span>').join("")+'</p></div>';
+}
+function gigaLesson(s) {
+ const functions = [["Вопрос","Чат AI Studio","Ответ со ссылкой"],["Вход","Агент","Поиск и расчёт","Выход"],["Своя система","API модели","Структурированный ответ"]];
+ return widget("giga",s.items.map(x=>x.title),i=>'<div class="giga-route">'+route(functions[i],1)+explain(s,i)+
+  '<div class="asset-links">'+link("Открыть исходный граф","media/gigablocks-graph.jpg")+'</div></div>',
+  {hint:"Откройте каждый уровень экосистемы",aside:true,skin:"giga-widget"});
+}
+function dataLesson(s) {
+ const steps = s.items.map(x=>x.title);
+ const examples=[
+  "Учебный пример. Перед отправкой удаляем ФИО, табельный номер и другие сведения, которые не нужны для цели.",
+  "Проверьте допуск сервиса, журнал действий, сроки хранения и какие системы он может вызывать.",
+  "Сверьте ответ с источником и убедитесь, что в нём остались только сведения, нужные получателю."
+ ];
+ return widget("data-path",steps,i=>'<div class="data-path-visual">'+route(steps,i)+'</div>'+explain(s,i,examples[i]),
+  {hint:"Проследите, где данные могут раскрыться",skin:"data-widget",pickerSkin:"compact-choice"});
+}
+function incidents(s) {
+ return widget("incidents",s.items.map(x=>x.title),i=>'<div class="incident-sheet"><span class="incident-mark" aria-hidden="true">'+numeral(i+1)+'</span>'+explain(s,i,
+  ["Урок: загружайте только разрешённый минимум и проверяйте правила хранения.","Урок: тестируйте правила отбора и оставляйте кадровое решение за специалистом.","Урок: ссылайтесь на действующий источник и передавайте спорный случай человеку."][i])+'</div>',
+  {hint:"Выберите инцидент и откройте его урок",aside:true,skin:"incident-widget"});
+}
+function radarLesson(s) {
+ const key = [
+  ["Сравнить оба слоя","Компьютерные и математические профессии","Синий слой показывает теоретический потенциал, оранжевый — покрытие, наблюдаемое в данных Claude."],
+  ["Теоретический потенциал","94% · потенциал","Оценка применимости LLM к задачам в компьютерной и математической группе."],
+  ["Наблюдаемое покрытие","33% · покрытие","Наблюдаемое использование в данных Claude по методике авторов, с весом задач и способом использования."]
+ ];
+ return widget("radar",key.map(x=>x[0]),i=>{
+  const graph='<figure class="radar-inline" data-mode="'+i+'">'+radarMarkup+'<figcaption>Рис. 2 Anthropic. Контуры оцифрованы с рисунка, точные числа приведены для выделенной группы.</figcaption></figure>';
+  const bar='<div class="radar-values"><span><i class="swatch blue"></i><b>94%</b> потенциал</span><span><i class="swatch orange"></i><b>33%</b> покрытие</span></div>';
+  return '<div class="radar-spread">'+graph+'<div class="radar-explanation">'+story(key[i][1],key[i][2])+bar+
+   '<p class="story-note">Учитываются задачи внутри профессий. По этому графику нельзя оценить долю увольнений.</p>'+
+   '<div class="asset-links">'+link("Оригинал диаграммы","media/anthropic-original.webp")+'</div></div></div>';
+ },{hint:"Сравните слои на одной шкале",skin:"radar-widget",pickerSkin:"compact-choice"});
+}
+function sectorLesson(s) {
+ const outcomes=[
+  "Специалист проверяет входные цифры и выводы по источникам.",
+  "Команда проверяет поведение кода тестами и принимает изменение.",
+  "Преподаватель оценивает качество заданий и работу участника.",
+  "Ответственные специалисты оценивают решения и риски."
+ ];
+ return widget("sectors",s.items.map(x=>x.title),i=>'<div class="sectors-exhibit">'+explain(s,i)+'<div class="human-part"><b>Роль человека</b><p>'+esc(outcomes[i])+'</p></div></div>',
+ {hint:"Выберите область — сравните задачи и роль человека",aside:true,skin:"sectors-widget"});
+}
+function workStudy(s) {
+ const icons=["01","02","03"];
+ return '<div class="study-editorial">'+s.items.map((item,i)=>'<div class="study-line"><span aria-hidden="true">'+icons[i]+'</span><h3>'+esc(item.title)+'</h3><p>'+esc(item.text)+'</p></div>').join("")+'</div>';
+}
+function russianStats(s) {
+ const widths=[5.2,17,50];
+ const highlights=["База сравнения — все обследованные крупные и средние организации.","База сравнения — организации с численностью больше 500 человек.","База сравнения — организации, которые уже применяли ИИ."];
+ return widget("russia",["5,2%","17%","Около половины"],selected=>'<div class="stat-spread"><section class="scale-chart" aria-label="Доли с разными знаменателями">'+
+ s.items.map((item,i)=>'<div class="scale-row'+(selected===i?' selected':'')+'"><div><h3>'+esc(item.title)+'</h3><strong>'+esc(item.value)+'</strong></div>'+
+ '<div class="scale-track" aria-hidden="true"><div class="scale-fill" style="--pct:'+widths[i]+'%"></div></div><p>'+esc(item.text)+'</p></div>').join("")+
+ '</section><aside class="scale-reading"><h3>Как читать</h3><p>'+esc(highlights[selected])+'</p>'+
+ '<h3>Что влияет на внедрение</h3><p>Готовые платформы ускоряют запуск. Сдерживают расходы, качество данных, нехватка людей и возможности инфраструктуры.</p></aside></div>',
+ {hint:"Выберите цифру — увидите базу сравнения",pickerSkin:"compact-choice",skin:"russia-widget"});
+}
+function hrMatrix(s) {
+ const outputs=[
+  ["Черновик вакансии и вопросы интервью","Профиль роли и наблюдаемые критерии."],
+  ["Ответ с пунктом документа","Действующая редакция и маршрут к специалисту, если ответа нет."],
+  ["Кейс и тест на понимание","Учебный материал и понятность обратной связи."],
+  ["Категория обращения и черновик ответа","Верная категория, тон и отсутствие лишних данных."],
+  ["Выводы по агрегированным показателям","Повторный расчёт в системе отчётности."]
+ ];
+ return widget("hr-process",s.items.map(x=>x.title),i=>'<div class="hr-example">'+explain(s,i)+
+  '<div class="two-facts"><p><b>Что получаем</b>'+esc(outputs[i][0])+'</p><p><b>Что проверяем</b>'+esc(outputs[i][1])+'</p></div>'+
+  '<div class="asset-links">'+link("Примеры и промпты для HR","materials/handout.html")+'</div></div>',
+  {hint:"Откройте знакомый вам процесс",aside:true,skin:"hr-widget"});
+}
+function ibmStory(s) {
+ const stat=s.items[0];
+ return '<div class="ibm-spread"><div class="ibm-figure"><strong>'+esc(stat.value)+'</strong><p>'+esc(stat.title)+'</p><small>'+esc(stat.text)+'</small></div>'+
+ '<div class="ibm-steps">'+route(["Справочник HR","Операции в системе","Эскалация к специалисту"])+s.items.slice(1).map(x=>textBlock(x.title,x.text)).join("")+'</div></div>';
+}
+function pilotLesson(s) {
+ return '<section class="pilot-widget" data-custom-widget="pilot"><div class="pilot-numbers">'+
+ '<div><small>Без ИИ</small><strong>6 мин</strong><p>Сопоставимое задание</p></div><div><small>ИИ + человек</small><strong><output for="pilot-review" data-pilot-total>7 мин</output></strong><p>2 мин черновик + <output for="pilot-review" data-pilot-review>5 мин</output> проверка</p></div>'+
+ '</div><div class="pilot-adjust"><label for="pilot-review">Время проверки</label><input id="pilot-review" data-pilot-range type="range" min="0" max="10" value="5" step="1">'+
+ '<p aria-live="polite" data-pilot-result>Потратили на 1 мин больше.</p><p class="interaction-hint"><b aria-hidden="true">→</b> Передвиньте ползунок. Это учебные числа.</p></div>'+
+ '<div class="pilot-metrics">'+s.items.map(x=>'<div><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></div>').join("")+'</div></section>';
+}
+function practiceLesson() {
+ const options=["Исходные документы","Выбрать ответ","Проверить"];
+ const texts=[
+  '<div class="practice-docs"><div><b>Старая памятка</b><p>Удалённый новичок получает доступ после заявки своего руководителя.</p></div><div><b>Действующая редакция</b><p>Ссылка для активации поступает на учебный адрес до 10:00 первого рабочего дня.</p></div></div>',
+  '<div class="practice-quiz"><h3>Что нужно делать по действующей памятке?</h3><button type="button" class="i-choice" data-quiz="old">Ждать заявки руководителя</button><button type="button" class="i-choice" data-quiz="new">Проверить учебную почту до 10:00</button><p aria-live="polite" data-quiz-answer></p></div>',
+  '<div class="practice-check"><h3>Проверьте основание</h3><p>Сначала сверяем дату и факт замены документа. В черновике приводим пункт действующей памятки. Если сведений о компенсации нет, сообщаем об этом.</p></div>'
+ ];
+ return widget("practice",options,i=>'<div class="practice-exhibit">'+texts[i]+'<div class="asset-links">'+
+  link("Открыть офлайн-упражнение","materials/codex-lab/demo.html")+link("Скачать учебные материалы","materials/codex-lab.zip")+'</div></div>',
+  {hint:"Пройдите три шага на вымышленных документах",aside:true,skin:"practice-widget"});
+}
+function selfStudy(s) {
+ const examples=[
+  "Например, сначала решить задачу со сводной таблицей, затем сравнить свой подход с объяснением.",
+  "Например, отрепетировать обратную связь в вымышленном диалоге и получить две конкретные правки."
+ ];
+ return widget("self-study",s.items.map(x=>x.title),i=>'<div class="tutor-prompt"><blockquote>'+esc(s.items[i].text)+'</blockquote>'+
+  '<p>'+esc(examples[i])+'</p></div>',{hint:"Выберите способ потренироваться",aside:true,skin:"self-widget"});
+}
+function projectFlow(s,n) {
+ if(n===32) {
+  return '<div class="project-spread"><figure><img src="media/quowork-steps.jpg" alt="Подготовленный список шагов в QuoWork"><figcaption>Предложенные шаги можно отредактировать перед созданием задач.</figcaption></figure>'+
+   '<div class="project-copy">'+s.items.map(x=>textBlock(x.title,x.text)).join("")+
+   '<div class="asset-links">'+link("Открыть полный кадр","media/quowork-steps.jpg")+'</div></div></div>';
+ }
+ return '<div class="project-journey">'+route(s.items.map(x=>x.title))+s.items.map(x=>textBlock(x.title,x.text)).join("")+'</div>';
+}
+function creatorPipeline(s) {
+ const names=s.items.map(x=>x.title), results=["Цель и список исходных фактов.","Раскадровка с длительностью сцен.","Подготовленные кадры, озвучка и титры.","Собранный ролик, проверенный по плану."];
+ return widget("creator",names,i=>'<div class="creation-exhibit">'+route(names,i)+explain(s,i,results[i]),{hint:"Откройте этап создания ролика",skin:"creation-widget"})+'</div>';
+}
+function filmLesson(s) {
+ return '<div class="split film-workbench"><div class="stack">'+media("media/micro-lesson/filter-or-sort.mp4","media/micro-lesson/poster.jpg","Фильтр или сортировка?","Двухминутный микроурок · Remotion","media/micro-lesson/filter-or-sort.vtt")+'</div>'+
+ '<div class="film-scenes"><h3>Сцены урока</h3>'+s.items.map((item,i)=>'<button type="button" class="scene-button" data-video-seek="'+[0,20,55,90][i]+'"><b>'+esc(item.title)+'</b><span>'+esc(item.text)+'</span></button>').join("")+
+ '<p class="interaction-hint"><b aria-hidden="true">→</b> Выберите сцену — видео перейдёт к ней</p><div class="asset-links">'+
+ link("Промпт и раскадровка","media/micro-lesson/Микроурок — план и промпт.md")+link("MP4","media/micro-lesson/filter-or-sort.mp4")+'</div></div></div>';
+}
+function firstExperiment(s) {
+ const options=["Рабочая задача","Личный проект"];
+ return widget("first-experiment",options,i=>'<div class="decision-exhibit">'+(i===0?route(["Уточнить допуск","Выбрать безопасный пример","Назначить способ проверки"]):route(["Выбрать интерес","Попробовать один раз","Оценить пользу"]))+
+  '<p>'+esc(i===0?"Используйте только допущенный компанией инструмент. Если его нет — уточните у владельца процесса или ИБ.":"Начните с доступного бесплатного режима. Платите, когда уже понятна польза или нужна конкретная функция.")+'</p>'+
+  '<blockquote>Я попробую [задачу] в [инструменте] и проверю результат по [критерию].</blockquote></div>',{hint:"Выберите свой следующий шаг",skin:"ending-widget"});
+}
+function interactiveContent(page) {
+ const s=page.source;
+ switch(page.n) {
+  case 2: return introConcepts(s);
+  case 3: return tokenLesson(s);
+  case 4: return ragLesson(s);
+  case 5: return systemLesson(s);
+  case 6: return familyLesson(s);
+  case 7: return timelineLesson(s);
+  case 8: return workStudy(s);
+  case 9: return workStudy(s);
+  case 10: return agentModes(s);
+  case 11: return referenceTable(s.items,["Среда","Типичные действия"],"agent-table");
+  case 12: return agentIntegrity(s);
+  case 13: return promptLesson(s);
+  case 14: case 15: return market(s,page.n);
+  case 16: return gigaLesson(s);
+  case 18: return dataLesson(s);
+  case 19: return workStudy(s);
+  case 20: return incidents(s);
+  case 21: return referenceTable(s.items,["Перед запуском","Что проверить"]);
+  case 22: return radarLesson(s);
+  case 23: return sectorLesson(s);
+  case 24: return workStudy(s);
+  case 25: return russianStats(s);
+  case 26: return hrMatrix(s);
+  case 27: return ibmStory(s);
+  case 28: return pilotLesson(s);
+  case 29: return practiceLesson();
+  case 30: return selfStudy(s);
+  case 31: case 32: return projectFlow(s,page.n);
+  case 34: return creatorPipeline(s);
+  case 35: return filmLesson(s);
+  case 36: return firstExperiment(s);
+  default: return null;
+ }
+}
+
+function content(page) {
+ const {source:s,n} = page;
+ const custom = interactiveContent(page);
+ if (custom !== null) return custom;
+ if (n === 17) return '<div class="policy-frame"><p class="policy-eyebrow">Для рабочих задач</p><blockquote>'+esc(s.items[0].text)+
+  '</blockquote><p class="policy-explanation">'+esc(s.items[1].text)+'</p></div>';
+ if (n === 33) return '<div class="showcase">'+media("media/soup.mp4","media/soup.webp","Грибной суп с пряностями","Анимация в Remotion · 13 секунд")+
+  media("media/calcasieu-excerpt.mp4","media/calcasieu.jpg","Calcasieu Pass","Кадры документального фильма · 18 секунд")+'</div><div class="asset-links">'+link("Портфолио","https://alekstravin.github.io/video-portfolio/")+'</div>';
+ if (s.layout === "book") return '<div class="split equal"><div class="stack book-copy">'+grid(s.items,"",1)+'</div>'+illustration("book")+'</div>';
+ return grid(s.items);
+}
+function foot(page,i) {
+ const visibleLinks = (page.source?.links ?? []).slice(0,5).map(x=>link(x.label,x.url)).join("");
+ const detail = '<div class="print-footer"><span>'+numeral(i+1)+' / '+numeral(pages.length)+'</span></div>';
+ return (visibleLinks ? '<div class="slide-foot"><div class="refs">'+visibleLinks+'</div></div>' : "")+detail;
+}
+function render(page,i) {
+ const id = ' id="slide-'+(i+1)+'" aria-labelledby="heading-'+i+'" aria-hidden="true" inert';
+ if(page.kind === "divider") {
+  const c = chapters[page.section];
+  return '<section class="slide divider"'+id+'><div class="divider-layout"><div><p class="kicker">'+esc(c.caption)+'</p><h2 class="divider-title" id="heading-'+i+'">'+esc(c.title)+'</h2><p class="divider-lead">'+esc(c.question)+'</p></div>'+
+  '<img class="divider-art" alt="" src="media/dividers/'+esc(c.art)+'.svg"></div>'+foot(page,i)+'</section>';
+ }
+ const {source:s,n} = page;
+ if(s.layout === "cover") return '<section class="slide cover"'+id+'><div class="cover-layout"><div><p class="kicker">Корпоративный институт</p>'+
+  '<h1 class="cover-title" id="heading-'+i+'">'+esc(s.title)+'</h1><p class="cover-author">Александр Травин</p>'+
+  '<p class="cover-contact"><a href="mailto:alexander.s.travin@gmail.com">alexander.s.travin@gmail.com</a></p><p class="cover-date">1 декабря 2026 года · Санкт-Петербург</p></div>'+
+  '<figure class="cover-photo cover-vector"><img src="media/lakhta-center-mesh.svg" alt="Лахта-центр: объёмный каркас башни"></figure></div>'+foot(page,i)+'</section>';
+ const classes = ["slide",n===3 ? "token-slide" : "",n===0 ? "book-slide" : ""].join(" ");
+ return '<section class="'+classes+'"'+id+'><header class="slide-heading"><p class="kicker">'+esc(sections[page.section].label)+'</p><h2 class="slide-title" id="heading-'+i+'">'+
+  esc(s.title)+'</h2>'+(s.lead&&n!==36?'<p class="lead">'+esc(s.lead)+'</p>':"")+'</header><div class="slide-content">'+content(page)+'</div>'+foot(page,i)+'</section>';
+}
+el("slides").innerHTML = pages.map(render).join("");
+const elements = [...el("slides").children];
+const slidesHost = el("slides");
+function selectWidget(widget,index){
+ const scene=widgetScenes.get(widget.dataset.widget);
+ if(!scene||!Number.isInteger(index)||index<0||index>=scene.length) return;
+ widget.dataset.current=String(index);
+ for(const button of widget.querySelectorAll("[data-select]")) button.setAttribute("aria-pressed",String(Number(button.dataset.select)===index));
+ widget.querySelector("[data-pane]").innerHTML=scene.panel(index);
+}
+slidesHost.addEventListener("click",event=>{
+ const choice=event.target.closest("[data-select]");
+ if(choice){
+  selectWidget(choice.closest("[data-widget]"),Number(choice.dataset.select));
+  return;
+ }
+ const answer=event.target.closest("[data-quiz]");
+ if(answer){
+  const area=answer.closest(".practice-quiz");
+  area.querySelectorAll("[data-quiz]").forEach(b=>b.setAttribute("aria-pressed",String(b===answer)));
+  area.querySelector("[data-quiz-answer]").textContent=answer.dataset.quiz==="new"
+   ?"Верно. Теперь укажите дату и пункт действующей памятки."
+   :"Это правило из старой версии. Сверьте, какой документ действует.";
+  return;
+ }
+ const scene=event.target.closest("[data-video-seek]");
+ if(scene){
+  const film=scene.closest(".film-workbench");
+  const video=film.querySelector("video");
+  const second=Number(scene.dataset.videoSeek);
+  video.dataset.seek=String(second);
+  film.querySelectorAll("[data-video-seek]").forEach(button=>button.setAttribute("aria-pressed",String(button===scene)));
+  const seek=()=>{video.currentTime=Number(video.dataset.seek);};
+  if(video.readyState>=1) seek();
+  else if(video.dataset.loading!=="true"){
+   video.dataset.loading="true";
+   video.addEventListener("loadedmetadata",()=>{video.dataset.loading="false";seek()},{once:true});
+   video.preload="metadata";
+   video.load();
+  }
+ }
+});
+slidesHost.addEventListener("input",event=>{
+ const range=event.target.closest("[data-pilot-range]");
+ if(!range)return;
+ const root=range.closest(".pilot-widget");
+ const review=Number(range.value), total=review+2, delta=6-total;
+ root.querySelector("[data-pilot-review]").textContent=review+" мин";
+ root.querySelector("[data-pilot-total]").textContent=total+" мин";
+ root.querySelector("[data-pilot-result]").textContent=delta>0?"Сэкономили "+delta+" мин.":delta<0?"Потратили на "+(-delta)+" мин больше.":"Оба способа заняли одинаковое время.";
+});
+slidesHost.addEventListener("keydown",event=>{
+ const choice=event.target.closest("[data-select]");
+ if(!choice||!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key))return;
+ const root=choice.closest("[data-widget]");
+ const available=[...root.querySelectorAll("[data-select]")];
+ const direction=["ArrowLeft","ArrowUp"].includes(event.key)?-1:1;
+ const next=(Number(choice.dataset.select)+direction+available.length)%available.length;
+ event.preventDefault();
+ selectWidget(root,next);
+ available[next].focus();
+});
+
+const nav = el("chapter-bar");
+sections.forEach((section,i) => {
+ const button = document.createElement("button");
+ button.textContent = section.label;
+ button.addEventListener("click",()=>show(chapterStarts[i]));
+ nav.append(button);
+});
+const stage = el("stage");
+const sheet = el("sheet");
+let current = 0;
+let origin = null;
+const fit = () => {
+ const z = Math.min(innerWidth/1920,innerHeight/1080);
+ stage.style.transform = "translate("+((innerWidth-1920*z)/2)+"px,"+((innerHeight-1080*z)/2)+"px) scale("+z+")";
+};
+function show(index,updateHash=true) {
+ const target = Math.max(0,Math.min(index,pages.length-1));
+ if(elements[current] && target !== current) {
+  elements[current].querySelectorAll("video").forEach(video=>video.pause());
+  elements[current].classList.remove("active");
+  elements[current].inert = true;
+  elements[current].setAttribute("aria-hidden","true");
+ }
+ current = target;
+ elements[current].classList.add("active");
+ elements[current].inert = false;
+ elements[current].setAttribute("aria-hidden","false");
+ const p = pages[current];
+ [...nav.children].forEach((button,i)=>button.setAttribute("aria-current",String(p.section===i)));
+ el("prev").disabled = current===0;
+ el("next").disabled = current===pages.length-1;
+ el("counter").textContent = numeral(current+1)+" / "+numeral(pages.length);
+ el("progress").style.width = ((current+1)/pages.length*100)+"%";
+ if(updateHash) history.replaceState(null,"","#"+(current+1));
+}
+function hashPage() {
+ const page = Number(location.hash.slice(1));
+ return Number.isInteger(page) && page>0 ? page-1 : 0;
+}
+function openSheet(title,html,button) {
+ origin=button;
+ el("sheet-title").textContent=title;
+ el("sheet-body").className="sheet-body";
+ el("sheet-body").innerHTML=html;
+ sheet.hidden=false;
+ el("close-sheet").focus();
+}
+function closeSheet() {
+ sheet.hidden=true;
+ origin?.focus();
+}
+function toc() {
+ const outline = sections.map((section,i) => '<section><h3>'+esc(section.label)+'</h3>'+
+  pages.map((p,j)=>p.section===i&&p.kind==="slide" ? '<button data-page="'+j+'">'+numeral(j+1)+' · '+esc(p.source.title)+'</button>' : "").join("")+'</section>').join("");
+ openSheet("Оглавление",'<div class="toc-index">'+outline+'</div>',el("toc-button"));
+ el("sheet-body").querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{show(Number(b.dataset.page));closeSheet()});
+}
+async function toggleFullscreen() {
+ try {
+  if(document.fullscreenElement) await document.exitFullscreen();
+  else if(document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+ } catch(error) {
+  console.warn("Полноэкранный режим недоступен",error);
+ }
+}
+el("prev").onclick=()=>show(current-1);
+el("next").onclick=()=>show(current+1);
+el("home").onclick=()=>show(0);
+el("toc-button").onclick=toc;
+el("fullscreen").onclick=toggleFullscreen;
+el("close-sheet").onclick=closeSheet;
+sheet.addEventListener("click",event=>{if(event.target===sheet)closeSheet()});
+document.addEventListener("keydown",event=>{
+ if(event.altKey||event.metaKey||event.ctrlKey||event.defaultPrevented)return;
+ if(!sheet.hidden){if(event.key==="Escape")closeSheet();return}
+ if(event.target.closest("video,input,textarea,select") || (event.code==="Space"&&event.target.closest("button,a"))) return;
+ const key=event.key.toLowerCase();
+ const nextKeys=["arrowright","arrowdown","pagedown"," "];
+ if(nextKeys.includes(key)){event.preventDefault();show(current+1)}
+ else if(["arrowleft","arrowup","pageup"].includes(key)){event.preventDefault();show(current-1)}
+ else if(key==="home"){event.preventDefault();show(0)}
+ else if(key==="end"){event.preventDefault();show(pages.length-1)}
+ else if(key==="o"||key==="щ")toc();
+ else if(key==="f"||key==="а")toggleFullscreen();
+});
+let touchX=null;
+stage.addEventListener("touchstart",event=>{if(!event.target.closest("button,a,video,input,.sheet,[data-widget]"))touchX=event.changedTouches[0].clientX},{passive:true});
+stage.addEventListener("touchend",event=>{
+ if(touchX===null)return;
+ const dx=event.changedTouches[0].clientX-touchX;
+ if(Math.abs(dx)>50)show(current+(dx<0?1:-1));
+ touchX=null;
+},{passive:true});
+addEventListener("hashchange",()=>show(hashPage(),false));
+addEventListener("resize",fit);
+fit();show(hashPage(),false);
+window.LectureDeck = {pages,show};
+
+</script>
+</body>
+</html>

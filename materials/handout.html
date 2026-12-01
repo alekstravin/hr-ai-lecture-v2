@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Памятка участника · ИИ для работы и саморазвития</title>
+<style>
+@font-face{font-family:"Arial Narrow";src:local("Arial Narrow"),local("ArialNarrow");font-weight:400}
+@font-face{font-family:"Arial Narrow";src:local("Arial Narrow Bold"),local("ArialNarrow-Bold");font-weight:700}
+:root{color:#003366;background:#fff;font-family:"Arial Narrow";--navy:#003366;--blue:#0079c2;--orange:#ff9900;--green:#99cc00;--line:#c8e3f2}
+*{box-sizing:border-box;font-family:inherit}
+body{margin:0}
+main{width:min(980px,100%);margin:auto;padding:26px 26px 55px}
+header{border-top:5px solid var(--blue);padding-top:24px;margin-bottom:28px}
+.meta{margin:0;font-size:17px;font-weight:700;color:var(--blue)}
+h1{font-size:clamp(34px,6vw,66px);line-height:1;margin:8px 0 16px}
+h2{font-size:34px;line-height:1;margin:0 0 14px}
+h3{font-size:23px;margin:0 0 7px}
+p,li,a,button{font-size:20px;line-height:1.45}
+a{color:var(--navy);font-weight:700;text-underline-offset:.2em}
+nav{display:flex;flex-wrap:wrap;gap:12px 23px;margin-top:18px}
+section{margin-top:34px}
+.steps{padding-left:22px}
+.steps li{padding-left:6px;margin-bottom:8px}
+.callout{border-left:6px solid var(--orange);padding:10px 15px;background:#ffe19b}
+.callout p{margin:0}
+.prompt{position:relative;padding:16px 18px;border:1px solid var(--line);border-left:5px solid var(--blue);margin:0 0 11px}
+.prompt h3{margin-right:120px}
+.prompt p{margin:0}
+.prompt button{background:#fff;border:1px solid var(--blue);color:var(--navy);cursor:pointer;padding:3px 8px;position:absolute;top:14px;right:14px;font-size:16px;font-weight:700}
+button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.compact{list-style:none;padding-left:0;margin:0}
+.compact li{border-bottom:1px solid var(--line);padding:9px 0}
+.footer{margin-top:25px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:480px){main{padding:15px 16px 30px}.prompt h3{margin-right:0}.prompt button{position:static;margin-top:8px}}
+@media print{
+ @page{size:A4;margin:13mm}
+ main{width:auto;padding:0}
+ nav,button,.screen-only{display:none!important}
+ h1{font-size:33pt}h2{font-size:20pt;break-after:avoid}h3{font-size:14pt}
+ p,li,a{font-size:11.5pt;line-height:1.3}
+ header{margin-bottom:14px;padding-top:12px}
+ section{margin-top:17px}
+ .prompt{padding:9px 12px;break-inside:avoid}
+ .callout{background:white}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="meta">КОРПОРАТИВНЫЙ ИНСТИТУТ · 1 ДЕКАБРЯ 2026</p>
+<h1>ИИ для работы и саморазвития</h1>
+<p>Памятка участника · Александр Травин · <a href="mailto:alexander.s.travin@gmail.com">alexander.s.travin@gmail.com</a></p>
+<nav aria-label="Материалы лекции">
+<a href="../index.html">Презентация</a>
+<a href="codex-lab.zip" download>Скачать практикум</a>
+<a href="codex-lab/demo.html">Практикум без сети</a>
+<a href="sources.html">Источники</a>
+</nav>
+</header>
+<section aria-labelledby="first-step">
+<h2 id="first-step">Один эксперимент на неделю</h2>
+<div class="callout"><p><strong>Компания запрещает использовать внешние инструменты ИИ для решения рабочих задач.</strong></p></div>
+<ol class="steps">
+<li><strong>Определите цель.</strong> Рабочая задача → уточните у владельца процесса и ИБ, какой инструмент и какие данные допущены. Личная цель → выберите тему без рабочих данных и персональных сведений других людей.</li>
+<li><strong>Ограничьте объём.</strong> Одна заметка, одно упражнение, три учебные строки или один небольшой прототип.</li>
+<li><strong>Проверьте результат.</strong> Сверьте факт с источником, расчёт с таблицей, ответ с критерием. Оцените полное время вместе с проверкой.</li>
+<li><strong>Выберите способ работы.</strong> Для личного эксперимента начните с доступного бесплатного или локального инструмента. Платная функция имеет смысл, когда она решает конкретную задачу.</li>
+</ol>
+</section>
+<section aria-labelledby="hr-prompts">
+<h2 id="hr-prompts">Три шаблона для HR</h2>
+<p>Промпты можно потренировать на вымышленных примерах. Для рабочих задач используйте только допущенные компанией средства. <a href="hr-examples.md">Открыть учебные данные</a>.</p>
+<article class="prompt"><h3>Подбор · вопросы по компетенциям</h3><p class="prompt-text">По учебному описанию роли выдели четыре наблюдаемые компетенции. Для каждой предложи один поведенческий вопрос и два признака сильного ответа. Опирайся на рабочие задачи роли. Предположения о компетенциях вынеси в список вопросов к нанимающему руководителю.</p><button type="button" class="copy">Копировать</button></article>
+<article class="prompt"><h3>Обучение · один кейс с развилкой</h3><p class="prompt-text">По вымышленной памятке напиши один кейс с развилкой и три варианта решения. После моего выбора объясни правильный вариант со ссылкой на конкретный пункт. Если в памятке нет основания, оставь место для уточнения у эксперта.</p><button type="button" class="copy">Копировать</button></article>
+<article class="prompt"><h3>Аналитика · сравнение периодов</h3><p class="prompt-text">По учебным агрегатам сравни два периода. Приведи три наблюдения, для каждого покажи значения и способ расчёта. Возможные причины вынеси в гипотезы и перечисли данные, которые нужны, чтобы их проверить.</p><button type="button" class="copy">Копировать</button></article>
+</section>
+<section aria-labelledby="personal-prompts">
+<h2 id="personal-prompts">Учёба и творчество</h2>
+<article class="prompt"><h3>Освоить навык за две недели</h3><p class="prompt-text">Хочу освоить [навык] за две недели по 15 минут в день. Сначала задай три вопроса о моём уровне и цели. Затем дай одно практическое упражнение, критерий и подсказку. Покажи разбор после моей попытки. В конце недели предложи короткое задание для самостоятельной проверки.</p><button type="button" class="copy">Копировать</button></article>
+<article class="prompt"><h3>Потренировать разговор</h3><p class="prompt-text">Сыграй [собеседника] в учебной ситуации [задача]. Дай мне провести пять реплик. Затем покажи два места, где мой ответ можно улучшить, и повтори сцену с усложнением. Назови один приём, который я применю в следующей попытке.</p><button type="button" class="copy">Копировать</button></article>
+<article class="prompt"><h3>Спроектировать двухминутный урок</h3><p class="prompt-text">Подготовь сценарий учебного видео «Фильтр или сортировка?» на 120 секунд для начинающих пользователей Excel. Возьми факты и вымышленные строки из выпуска A в exercises.md. Разбей ролик на четыре сцены: 0–20 с — вопрос, 20–55 с — фильтр по статусу, 55–90 с — сортировка по сумме на той же таблице без фильтра, 90–120 с — пауза для ответа и разбор. Для каждой сцены укажи кадр, действие, реплику диктора, титр и источник. Проверь тайминг и сохрани раскадровку для проверки автором.</p><button type="button" class="copy">Копировать</button><p><a href="../media/micro-lesson/exercises.md">Учебные данные для видео</a></p></article>
+</section>
+<section aria-labelledby="check">
+<h2 id="check">Перед тем как использовать результат</h2>
+<ul class="compact">
+<li><strong>Основание.</strong> Могу найти факт, дату или правило в действующем источнике.</li>
+<li><strong>Данные.</strong> Использованы только материалы, которые разрешено обрабатывать в выбранном инструменте.</li>
+<li><strong>Пробелы.</strong> Неопределённость указана и понятно, кто уточнит вопрос.</li>
+<li><strong>Действие.</strong> Понятно, кто проверит черновик и примет решение.</li>
+</ul>
+</section>
+<p class="portfolio"><a href="https://alekstravin.github.io/video-portfolio/" target="_blank" rel="noopener">Видеопортфолио Александра Травина</a></p>
+</main>
+<script>
+for (const button of document.querySelectorAll('.copy')) {
+  button.addEventListener('click', async () => {
+    const prompt = button.closest('.prompt').querySelector('.prompt-text');
+    try {
+      await navigator.clipboard.writeText(prompt.textContent.trim());
+      button.textContent = 'Скопировано';
+    } catch (error) {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(prompt);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = 'Текст выделен';
+    }
+    window.setTimeout(() => { button.textContent = 'Копировать'; }, 1800);
+  });
+}
+</script>
+</body>
+</html>
