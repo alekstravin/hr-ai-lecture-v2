@@ -271,6 +271,10 @@ a:hover,a:focus-visible{color:var(--blue)}
 .cover-author{font-size:39px;font-weight:700;margin:0 0 8px}
 .cover-contact{font-size:29px;line-height:1.12;margin:0;color:var(--navy)}
 .cover-date{font-size:29px;margin:40px 0 0;color:var(--navy)}
+.cover-copy{position:relative}
+.cover-qr{position:absolute;right:16px;bottom:-6px;display:grid;justify-items:center;gap:4px;width:224px;text-align:center;text-decoration:none;font-size:26px;font-weight:700;line-height:1.05}
+.cover-qr img{display:block;width:100%;height:auto}
+.cover-qr:hover span,.cover-qr:focus-visible span{text-decoration:underline}
 .cover-art{width:100%;height:100%;max-height:790px;display:block}
 .cover-layout .kicker{color:var(--blue);font-size:31px}
 .cover .kicker::before{content:"";display:block;width:67px;height:7px;background:var(--orange);margin-bottom:20px}
@@ -1044,9 +1048,10 @@ function render(page,i) {
   '<img class="divider-art" alt="" src="media/dividers/'+esc(c.art)+'.svg"></div>'+foot(page,i)+'</section>';
  }
  const {source:s,n} = page;
- if(s.layout === "cover") return '<section class="slide cover"'+id+'><div class="cover-layout"><div><p class="kicker">Корпоративный институт</p>'+
+ if(s.layout === "cover") return '<section class="slide cover"'+id+'><div class="cover-layout"><div class="cover-copy"><p class="kicker">Корпоративный институт</p>'+
   '<h1 class="cover-title" id="heading-'+i+'">'+esc(s.title)+'</h1><p class="cover-author">Александр Травин</p>'+
-  '<p class="cover-contact"><a href="mailto:alexander.s.travin@gmail.com">alexander.s.travin@gmail.com</a></p><p class="cover-date">1 декабря 2026 года · Санкт-Петербург</p></div>'+
+  '<p class="cover-contact"><a href="mailto:alexander.s.travin@gmail.com">alexander.s.travin@gmail.com</a></p><p class="cover-date">1 декабря 2026 года · Санкт-Петербург</p>'+
+  '<a class="cover-qr" href="https://alekstravin.github.io/hr-ai-lecture-v2/"><img src="media/presentation-qr.svg" width="224" height="224" alt=""><span>Открыть презентацию</span></a></div>'+
   '<figure class="cover-photo cover-vector"><img src="media/lakhta-center-mesh.svg" alt="Лахта-центр: объёмный каркас башни"></figure></div>'+foot(page,i)+'</section>';
  const classes = ["slide",n===3 ? "token-slide" : "",n===0 ? "book-slide" : ""].join(" ");
  return '<section class="'+classes+'"'+id+'><header class="slide-heading"><p class="kicker">'+esc(sections[page.section].label)+'</p><h2 class="slide-title" id="heading-'+i+'">'+
